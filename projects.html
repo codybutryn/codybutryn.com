@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- impeccable-disable cream-palette: the desk ground of the estimate-packet world, chosen at the direction round -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Projects — Cody Butryn</title>
+<meta name="description" content="Personal projects from Cody Butryn. Play Last Ferry, a co-op survival shooter that runs in your browser.">
+<link rel="canonical" href="https://codybutryn.com/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codybutryn.com/projects.html">
+<meta property="og:title" content="Personal Projects — Cody Butryn">
+<meta property="og:description" content="Play Last Ferry, a co-op survival shooter for 1 to 4 players, right in your browser.">
+<meta property="og:image" content="https://codybutryn.com/assets/last-ferry.jpg">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="%23FBFAF5"/><rect x="2" y="2" width="28" height="28" rx="2" fill="none" stroke="%231E3A5F" stroke-width="2"/><text x="16" y="21.5" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="%23A63325">CB</text></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --desk:#E9E4D8;--paper:#FBFAF5;--paper-dim:#F4F1E7;--canary:#F6E9C0;
+    --carbon:#1E3A5F;--carbon-soft:#42597A;--rule:#C9D0DC;--rule-strong:#8FA0B8;
+    --ink:#23201B;--stamp:#A63325;
+    --print:'Libre Franklin',Arial,sans-serif;--type:'Courier Prime','Courier New',monospace;
+    --ease-out:cubic-bezier(0.23,1,0.32,1);
+    --r-tab:6px; --r-badge:3px; --r-scroll:7px;
+    --pink:#F5DCD6;
+    --overlay:rgba(30,40,55,0.93);
+  }
+  body{
+    background:var(--desk);
+    background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.45 0 0 0 0.05 0"/></filter><rect width="240" height="240" filter="url(%23g)"/></svg>');
+    color:var(--ink);font-family:var(--print);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  }
+  ::selection{background:var(--canary);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--carbon);outline-offset:2px}
+  a{color:inherit}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* folder-tab nav (shared) */
+  .tabs{position:sticky;top:0;z-index:20;background:var(--desk);padding:0.9rem 1rem 0;box-shadow:0 1px 0 rgba(35,32,27,0.08)}
+  .tabs-in{max-width:1060px;margin:0 auto;display:flex;align-items:flex-end;gap:6px}
+  .tab{font-family:var(--print);font-weight:700;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--carbon);background:var(--paper-dim);border:1px solid var(--rule-strong);border-bottom:none;border-radius:var(--r-tab) var(--r-tab) 0 0;padding:0.62rem 1.15rem 0.7rem;text-decoration:none;position:relative;top:1px;transition:background-color 150ms var(--ease-out),transform 120ms var(--ease-out)}
+  .tab:active{transform:scale(0.97)}
+  .tab[aria-current="page"]{background:var(--paper);padding-bottom:0.85rem}
+  .tab-act{margin-left:auto;background:var(--carbon);color:var(--paper);border-color:var(--carbon)}
+  @media (hover:hover) and (pointer:fine){
+    .tab:hover{background:var(--paper)}
+    .tab-act:hover{background:#16304F}
+  }
+  @media (max-width:640px){
+    .tabs{padding-left:0;padding-right:0}
+    .tabs-in{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 1rem}
+    .tabs-in::-webkit-scrollbar{display:none}
+    .tab{padding:0.55rem 0.7rem 0.62rem;font-size:0.7rem;letter-spacing:0.05em;white-space:nowrap;flex:none}
+  }
+
+  .sheet{max-width:1060px;margin:0 auto 3.5rem;background:var(--paper);border:1.5px solid var(--rule-strong);box-shadow:0 2px 5px rgba(35,32,27,0.12),0 10px 22px rgba(35,32,27,0.14)}
+
+  /* ── THE SET: carbonless copies beneath the top sheet ── */
+  .sheet{position:relative}
+  .sheet::before,.sheet::after{
+    content:'';position:absolute;z-index:-1;border:1px solid var(--rule-strong);
+    border-radius:0;pointer-events:none;
+  }
+  /* canary — the customer's copy */
+  .sheet::before{inset:5px -5px -5px 5px;background:var(--canary)}
+  /* pink — the file copy, deepest in the stack */
+  .sheet::after{inset:10px -10px -10px 10px;background:var(--pink)}
+  @media (max-width:640px){
+    /* narrow screens: the copies peek downward only, so the set never
+       pushes past the viewport edge */
+    .sheet::before{inset:0 0 -4px 0}
+    .sheet::after{inset:0 0 -8px 0}
+  }
+
+  /* staple through the corner of the set */
+  .staple{position:absolute;top:14px;left:14px;width:26px;height:26px;color:var(--rule-strong);z-index:3;pointer-events:none}
+  @media (max-width:640px){.staple{top:9px;left:9px;width:19px;height:19px}}
+
+  /* carbon misregistration — the second impression, a hair off the first */
+  h1{text-shadow:1.5px 1.4px 0 rgba(30,58,95,0.15)}
+
+  .sheet-pad{padding:0 clamp(1.1rem,4vw,3rem)}
+
+  header.filehead{padding-top:clamp(1.6rem,4vw,2.4rem);padding-bottom:1.3rem;border-bottom:3px double var(--carbon)}
+  .fh-label{font-family:var(--type);font-size:0.8rem;color:var(--carbon-soft)}
+  h1{font-weight:900;font-size:clamp(1.6rem,4.6vw,2.6rem);letter-spacing:0.01em;line-height:1.05;color:var(--carbon);text-transform:uppercase;margin:0.4rem 0 0.7rem}
+  .fh-note{font-family:var(--type);font-size:0.88rem;line-height:1.7;color:#3E3A32;max-width:64ch}
+
+  /* one project per sheet */
+  .proj{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(1.3rem,3vw,2.2rem);align-items:start;padding:2rem 0 2.6rem}
+  .proj>*{min-width:0}
+  @media (max-width:860px){.proj{grid-template-columns:1fr}}
+  .proj-shot{display:block;border:1px solid var(--rule-strong);box-shadow:0 2px 5px rgba(35,32,27,0.14),0 10px 22px rgba(35,32,27,0.10)}
+  .proj-shot img{display:block;width:100%;height:auto}
+  .proj h2{font-weight:900;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.1;text-transform:uppercase;color:var(--carbon);margin-bottom:0.7rem}
+  .proj p{font-size:0.96rem;line-height:1.65;color:#3E3A32;margin-bottom:1rem}
+  .proj dl{border-top:1.5px solid var(--carbon);margin-bottom:1.3rem}
+  .proj dl div{display:flex;gap:1rem;padding:0.5rem 0;border-bottom:1px solid var(--rule)}
+  .proj dt{flex:0 0 5.6rem;font-weight:700;font-size:0.82rem;color:var(--carbon)}
+  .proj dd{font-family:var(--type);font-size:0.86rem;line-height:1.5}
+  .proj .btn{background:var(--carbon);color:var(--paper);border-color:var(--carbon)}
+  @media (hover:hover) and (pointer:fine){.proj .btn:hover{background:#16304F}}
+
+  /* closing strip */
+  .accept{background:var(--carbon);color:var(--paper);margin:0 calc(clamp(1.1rem,4vw,3rem) * -1);padding:2.1rem clamp(1.8rem,5vw,3.6rem);display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap}
+  .accept p{font-family:var(--type);font-size:1rem}
+  .accept p b{color:var(--canary);font-weight:700}
+  .btn{display:inline-block;font-family:var(--print);font-weight:800;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.9rem 1.4rem;text-decoration:none;border:1.5px solid var(--paper);background:var(--paper);color:var(--carbon);transition:transform 120ms var(--ease-out),background-color 150ms var(--ease-out)}
+  .btn:active{transform:scale(0.97)}
+  @media (hover:hover) and (pointer:fine){.btn:hover{background:var(--canary)}}
+
+  .fine{max-width:1060px;margin:0 auto;padding:0 1rem 2.2rem;display:flex;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;font-family:var(--type);font-size:0.72rem;color:#5C564B}
+
+  ::-webkit-scrollbar{width:12px}
+  ::-webkit-scrollbar-track{background:var(--desk)}
+  ::-webkit-scrollbar-thumb{background:var(--rule-strong);border:3px solid var(--desk);border-radius:var(--r-scroll)}
+  ::-webkit-scrollbar-thumb:hover{background:var(--carbon)}
+</style>
+</head>
+<body>
+<!-- WORLD: The Estimate Packet (see index.html for the direction contract; seed 4cd2457a).
+     This surface: personal projects. -->
+
+<nav class="tabs" aria-label="Site">
+  <div class="tabs-in">
+    <a class="tab" href="index.html">Estimate</a>
+    <a class="tab" href="index.html#work">Work orders</a>
+    <a class="tab" href="gallery.html">Flat file</a>
+    <a class="tab" href="resume.html">Résumé</a>
+    <a class="tab" href="projects.html" aria-current="page">Extras</a>
+    <a class="tab tab-act" href="index.html#accept">Start a project</a>
+  </div>
+</nav>
+
+<main class="sheet">
+  <svg class="staple" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M6 9.5 L6 4.5 L20 4.5 L20 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M6.6 20.5 L6.6 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/><path d="M19.4 20.5 L19.4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/></svg>
+  <div class="sheet-pad">
+
+    <header class="filehead">
+      <h1>Personal projects</h1>
+      <p class="fh-note">Things I make for fun, outside of client work.</p>
+    </header>
+
+    <article class="proj">
+      <a class="proj-shot" href="lastferry/"><img src="assets/last-ferry.jpg" width="1600" height="950" alt="Last Ferry: glowing-eyed zombies walk up a rainy pier at night as a lit ferry approaches"></a>
+      <div>
+        <h2>Last Ferry</h2>
+        <p>A co-op zombie survival game that runs in your browser. Hold a storm-hit ferry terminal, get the power back on, then light the beacon and make it out alive.</p>
+        <dl>
+          <div><dt>Players</dt><dd>1 to 4, online with a room code</dd></div>
+          <div><dt>Controls</dt><dd>Keyboard and mouse, or a Bluetooth controller</dd></div>
+          <div><dt>Plays on</dt><dd>Laptops and desktops. Nothing to install</dd></div>
+        </dl>
+        <a class="btn" href="lastferry/">Play Last Ferry</a>
+      </div>
+    </article>
+
+    <section class="accept" aria-label="Start a project">
+      <p>Need a website? <b>Let's spec your project.</b></p>
+      <a class="btn" href="index.html#accept">Start a project</a>
+    </section>
+
+  </div>
+</main>
+
+<footer class="fine">
+  <span class="num">FORM CB-104 · © 2026 CODY BUTRYN</span>
+  <span>Milwaukee, WI — built by hand</span>
+</footer>
+</body>
+</html>
