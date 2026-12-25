@@ -5,12 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Personal Projects — Cody Butryn</title>
-<meta name="description" content="Personal projects from Cody Butryn. Play Last Ferry, a co-op survival shooter that runs in your browser.">
+<meta name="description" content="Personal projects from Cody Butryn. Play card games with up to 12 people, or survive the night in Last Ferry, right in your browser.">
 <link rel="canonical" href="https://codybutryn.com/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://codybutryn.com/projects.html">
 <meta property="og:title" content="Personal Projects — Cody Butryn">
-<meta property="og:description" content="Play Last Ferry, a co-op survival shooter for 1 to 4 players, right in your browser.">
+<meta property="og:description" content="Card games for up to 12 people and a co-op survival shooter, right in your browser.">
 <meta property="og:image" content="https://codybutryn.com/assets/last-ferry.jpg">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="%23FBFAF5"/><rect x="2" y="2" width="28" height="28" rx="2" fill="none" stroke="%231E3A5F" stroke-width="2"/><text x="16" y="21.5" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="%23A63325">CB</text></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,6 +91,7 @@
 
   /* one project per sheet */
   .proj{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(1.3rem,3vw,2.2rem);align-items:start;padding:2rem 0 2.6rem}
+  .proj+.proj{border-top:1px solid var(--rule)}
   .proj>*{min-width:0}
   @media (max-width:860px){.proj{grid-template-columns:1fr}}
   .proj-shot{display:block;border:1px solid var(--rule-strong);box-shadow:0 2px 5px rgba(35,32,27,0.14),0 10px 22px rgba(35,32,27,0.10)}
@@ -143,6 +144,20 @@
       <h1>Personal projects</h1>
       <p class="fh-note">Things I make for fun, outside of client work.</p>
     </header>
+
+    <article class="proj">
+      <a class="proj-shot" href="cards/"><img src="assets/deal-me-in.jpg" width="1600" height="950" alt="Deal Me In: a game of hearts in progress, with the trick on a deep red table and a hand of cards below"></a>
+      <div>
+        <h2>Deal Me In</h2>
+        <p>A card table for you and up to 11 other people, each on your own screen. Play hold’em, hearts, blackjack, crazy eights and eight more, or grab the deck and make up your own rules.</p>
+        <dl>
+          <div><dt>Players</dt><dd>1 to 12, online with a room code or at an open table</dd></div>
+          <div><dt>Short a few?</dt><dd>House players fill the empty seats</dd></div>
+          <div><dt>Plays on</dt><dd>Phones, tablets and computers. Nothing to install</dd></div>
+        </dl>
+        <a class="btn" href="cards/">Play Deal Me In</a>
+      </div>
+    </article>
 
     <article class="proj">
       <a class="proj-shot" href="lastferry/"><img src="assets/last-ferry.jpg" width="1600" height="950" alt="Last Ferry: glowing-eyed zombies walk up a rainy pier at night as a lit ferry approaches"></a>
