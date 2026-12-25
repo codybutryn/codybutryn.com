@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deal Me In: card games for up to 12</title>
+<meta name="description" content="Play blackjack, hold’em, hearts, crazy eights and more in your browser with up to 12 people. Share a code or join an open table.">
+<link rel="canonical" href="https://codybutryn.com/cards/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codybutryn.com/cards/">
+<meta property="og:title" content="Deal Me In">
+<meta property="og:description" content="Twelve card games for up to 12 people, right in your browser.">
+<meta property="og:image" content="https://codybutryn.com/assets/deal-me-in.jpg">
+<meta name="theme-color" content="#4b1418">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234b1418'/><path transform='translate(4 4)' d='M12 2C9 7 3 9.500 3 14a4.500 4.500 0 0 0 7.800 3.100C10.700 19 10 20.500 8.500 22h7c-1.500-1.500-2.200-3-2.300-4.900A4.500 4.500 0 0 0 21 14c0-4.500-6-7-9-12z' fill='%23f2a93b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="S" viewBox="0 0 24 24"><path d="M12 2C9 7 3 9.500 3 14a4.500 4.500 0 0 0 7.800 3.100C10.700 19 10 20.500 8.500 22h7c-1.500-1.500-2.200-3-2.300-4.900A4.500 4.500 0 0 0 21 14c0-4.500-6-7-9-12z"/></symbol>
+  <symbol id="H" viewBox="0 0 24 24"><path d="M12 21.500C10 18.500 2.500 13.800 2.500 8.300A5 5 0 0 1 12 6a5 5 0 0 1 9.500 2.300c0 5.500-7.500 10.200-9.500 13.200z"/></symbol>
+  <symbol id="D" viewBox="0 0 24 24"><path d="M12 1.800C14.300 5.800 17 9.200 20 12c-3 2.800-5.700 6.200-8 10.200C9.700 18.200 7 14.800 4 12c3-2.800 5.700-6.200 8-10.200z"/></symbol>
+  <symbol id="C" viewBox="0 0 24 24"><path d="M12 2a4.700 4.700 0 0 0-4 7.200 4.700 4.700 0 1 0 2.900 7.500C10.700 19 10 20.700 8.500 22h7c-1.500-1.300-2.200-3-2.400-5.300A4.700 4.700 0 1 0 16 9.200 4.700 4.700 0 0 0 12 2z"/></symbol>
+  <symbol id="X" viewBox="0 0 24 24"><path d="M12 1.500l3 7 7.500.6-5.700 5 1.700 7.400L12 17.600l-6.500 3.900 1.700-7.400-5.700-5L9 8.500z"/></symbol>
+</svg>
+<div id="app"><noscript><p class="noscript">These games need JavaScript turned on.</p></noscript></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script src="vendor/peerjs.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
