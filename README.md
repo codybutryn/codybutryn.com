@@ -13,6 +13,7 @@ Open any `.html` file in a browser and it runs.
 | `resume.html` | The résumé — prints straight to PDF via the browser |
 | `projects.html` | Extras: personal projects, linked from the Extras tab |
 | `lastferry/` | Last Ferry, a co-op survival game |
+| `recipes/` | Crisper, a vegetarian and vegan recipe finder |
 | `cards/` | Deal Me In, twelve card games and an open table for up to 12 people |
 
 ## The design
@@ -72,6 +73,28 @@ To add a game, copy one of the files in `cards/js/games/` and list it in
 
 ```bash
 node cards/test.mjs 4
+```
+
+## Crisper (`recipes/`)
+
+The search runs entirely in the browser over `recipes/data/index.json`. Ingredients
+(and methods, where the licence allows) load from `recipes/data/d/` when a recipe is
+opened. There is no server and no API key.
+
+| Source | What's used |
+| --- | --- |
+| [Food.com dataset](https://www.kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews) | Names, times, ingredient names and photo links. Amounts and steps stay on Food.com, which each recipe links to |
+| [public-domain-recipes](https://github.com/ronaldl29/public-domain-recipes), [based.cooking](https://github.com/LukeSmithxyz/based.cooking) | Whole recipes and photos (public domain) |
+| [tastyR Allrecipes set](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-09-16) | Air fryer, pressure cooker, slow cooker and rice cooker recipes, linked to Allrecipes |
+
+`recipes/tools/tagger.py` works out diet, appliances, ingredients and zero-waste from
+each recipe's own text. `recipes/tools/build.py` picks the recipes and writes the data.
+To hide one recipe or one photo, add its id (the part after `#` in its link) to
+`recipes/tools/hide.txt` or `recipes/tools/hide-photo.txt` and rebuild:
+
+```bash
+pip install pyarrow pillow
+python3 recipes/tools/build.py --pd public-domain-recipes --pd based.cooking --foodcom recipes.parquet --allrecipes all_recipes.csv
 ```
 
 ## License
