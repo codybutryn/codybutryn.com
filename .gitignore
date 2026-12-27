@@ -9,6 +9,7 @@ Desktop.ini
 
 # Node (none committed; only ever local tooling)
 node_modules/
+__pycache__/
 npm-debug.log*
 
 # impeccable-ignore-start

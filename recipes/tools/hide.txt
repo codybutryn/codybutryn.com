@@ -1,0 +1,9 @@
+# Recipes to leave out altogether. One id per line. Anything after the id is a note.
+venezuelan-arepa fills it with ham and mortadella
+tortellini says to buy meat ones
+maque-choux cooks in unnamed grease
+quickbreakfastspaghetti suggests bacon or turkey
+brown-sauce suggests adding meat
+oaty-pancakes suggests bacon or sausages
+roesti suggests bacon
+ginger-garlic-broccoli uses chicken stock

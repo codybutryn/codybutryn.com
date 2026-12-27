@@ -1,0 +1,330 @@
+# Recipes whose photo shows meat or fish on the plate, or might. The recipe stays; the photo is hidden.
+# One id per line. Anything after the id is a note.
+f6879 Swiss-Sauced Broccoli
+f9736 Jalapeno Cheese Grits
+f10254 Baked Sweet Potatoes
+f10955 Briam New and Improved ! ! Melt in Your Mouth Good!
+f12361 Beans & Rice
+f13089 Shikshuka (Scrambled eggs and tomatoes)(شكشوكه)
+f14208 Baked Sweet Potato Fries
+f14549 Cheddar Baked Bagels and Eggs
+f14556 Hash Browns (Patties - Low Sodium) Homemade
+f16666 Lentils, garlic and tomatoes
+f19396 Asparagus With Fresh Tomato Yogurt Sauce
+f19559 Oven Baked Parmesan Potatoes
+f19909 Veggie Tex-Mex Tortilla Wraps
+f19993 Hungarian Cucumber Salad
+f20272 Onion Mashed Potatoes
+f21327 Italian Pasta Stir-Fry
+f21760 Homemade Cheese Whiz Clone
+f25147 The Best Tasting Grilled Pizza
+f25209 Honeyed Carrots and Zucchini Julienne
+f26214 Grilled Honey Mustard Onions For Burgers
+f26425 Custard-Style Macaroni and Cheese
+f28068 Dill Sauce
+f28550 South of the Border Stuffed Mushrooms
+f30180 Tomato Broth Eggs
+f31162 Eggs In a Basket
+f31755 Stir-Fry Broccoli
+f32247 Brunch Eggs and Veggies
+f32688 Savory Grilled Potatoes in Foil
+f32959 Creamy Cheddar Fondue
+f37409 Green Beans To Impress
+f37998 Rode Kool (Red Cabbage) Dutch recipe
+f40837 Mean Chef's Fettuccine Alfredo
+f44013 Colcannon
+f44656 Cheesy Scrambled Eggs
+f44832 Country Herb Mashed Potatoes
+f47054 Cream Cheese Corn
+f47762 Tomato and Basil Salad
+f48555 Memphis Rub-
+f50548 Cucumber and Tomato Salad in Garlic Yogurt Dressing
+f52868 Creamy Corn with Chilies
+f53943 Savory Brussels Sprouts
+f54618 Mashed Potatoes With Green Onions
+f57123 Creamy Swiss Chard Pasta
+f57773 Easy Sun-Dried Tomato Pasta
+f58121 Easy Cheesy Hasselback Potatoes
+f58125 Honey Mustard Dipping Sauce
+f58636 Easy Three Bean Vegetarian Chili
+f59127 Simple Stir-Fried Asparagus
+f59134 Potato and Cheese Omelette
+f59789 Roasted Rosemary Potatoes
+f61353 Lemon Parsley Potatoes
+f63340 Herbed Scrambled Eggs
+f64050 Grilled Veggie Packet
+f64142 Italian Spinach
+f64685 Eggs n' Potatoes
+f71195 Mushroom Linguini
+f71469 Benihana Fried Rice
+f75237 Penne a la Broccoli
+f75777 Bread Machine Pizza Dough
+f76896 Crock Pot Cheddar Scalloped Potatoes
+f78204 Fancy-Schmancy Carrot Souffle
+f79662 Perfect Poached Eggs
+f81167 Garlic and Cream Mashed Potatoes
+f81287 Roasted Red Lentil Soup
+f82960 Chinese Spaghetti
+f84243 Roasted Herb New Potatoes
+f84345 Pan-Roasted Asparagus
+f85397 Easy Scalloped Potatoes
+f85492 Awesome Asparagus
+f85623 Wheat Pizza Crust (Bread Machine)
+f86392 Lima Beans With Cheese
+f86772 Spicy Okra
+f86852 Corn on the Cob in Husk for the Firepit.
+f86880 Hot Szechuan-Style Green Beans
+f88218 Moroccan Oven Roasted Sesame Potatoes
+f88880 Roasted Asparagus with Feta
+f89308 Next Morning Apple-Cinnamon Baked French Toast
+f90038 Creamy Snow Pea Pasta Primavera
+f91128 Garbanzo Beans (Chole)
+f92204 Outback Steakhouse Macaroni and Cheese (Mac-A-Roo & Cheese C
+f92301 Seasoned & Sauteed Cabbage
+f92839 Mama's Skillet Corn
+f93232 Fragrant Paneer Rice
+f94458 Bok Choy, Carrot and Apple Slaw
+f94657 Grilled Zucchini and or Eggplant (Aubergine)
+f97295 Avocado Dip
+f97785 Fried Potatoes & Onions
+f98264 Oven Fried Parmesan Potatoes
+f100276 Blender Batter Waffles/Pancakes
+f100526 Sweet, Creamy Coleslaw
+f101144 Broccoli and Cheese Twice Baked Potatoes
+f103305 Best Macaroni and Cheese Ever
+f103442 Mushroom Kabob Appetizers
+f103831 Crispy Pesto Parmesan Potatoes
+f104328 Slow Cooker Zucchini Casserole
+f105611 Green Beans and Shallots
+f106872 Crispy Baked Potatoes
+f107912 Mediterranean Lima Beans
+f109090 Four-Grain Pancakes
+f109555 Half-And-Half Scrambled Eggs
+f109716 Oven Baked White Rice, Perfect Every Time!
+f110058 Garden Salad
+f110265 Sweet English Peas
+f112397 Kumquat's Savory Rice and Cheese Bake
+f112970 Oven Asparagus With Orange Zest and Garlic
+f114217 Middle Eastern Green Beans and Tomatoes
+f115068 Foil Baked Asparagus
+f115936 Italian-style Cauliflower
+f116053 Green Beans, Roasted With Garlic, Shallots and Pine or Hazelnuts
+f116863 Rosemary Potatoes
+f118144 Turkish Okra Casserole
+f118332 Basil Green Beans
+f119234 Plain Spaghetti Parmesan
+f119809 Quark Spaetzle
+f123403 Smashed Potatoes
+f123948 Cheesy Barbecued Corn on the Cob
+f124611 Grilled Zucchini With Cumin
+f124814 Barbecued Onion Relish
+f125127 Grilled Parmesan Broccoli
+f125875 Low Sodium Barbecue Sauce
+f129143 Thai Sweet-Garlicky Cauliflower With Red Pepper Strips
+f130943 Utah's Famous Pink Sauce
+f132202 Milky Carrots
+f132765 Microwave Lemon Garlic Broccoli
+f133090 Twice Baked Buttercup Squash
+f134023 Oven Chipped Potatoes
+f134944 Hungarian Omelet
+f135149 Idaho Fries
+f135341 Potatoes and Onions (Patate E Cipolle)
+f135394 Greek Rice Pilaf
+f135470 Buttermilk and Herb Mashed Potatoes
+f136060 Garlic Mashed Potatoes
+f136591 Sizzling Green Beans
+f138994 Champ
+f139989 Ruhrei.... Mennonite Scrambled Eggs
+f140263 Mandarin Orange Cashew Salad
+f140524 Sautéed Green Apples and Leeks
+f141796 Mujadrah - Lentils and Rice
+f142025 The Best Fast Broccoli
+f145908 Buttered Noodles
+f146932 Green Beans With Lemon-Herb Butter
+f150810 Ginger Rice
+f152413 Rosemary Rice
+f156672 Pecan Broccoli
+f156882 German Creamed Spinach
+f159587 Homemade Spinach Noodles
+f159912 Grilled Asparagus With Lemon and Garlic
+f161622 Company Macaroni and Cheese
+f162549 Asparagus Parmesan Garlic Spears
+f162917 Veggie Omelette
+f163315 Real Deal Macaroni and Cheese
+f164384 Roast Red Potatoes and Asparagus - Ww 4 Pts
+f168793 Mediterranean Mujadarra
+f169611 Braised Green Beans/ Fassoulakia Yahni
+f169893 Cauliflower Cheese Pie With Grated Potato Crust
+f170876 Homemade Hash Browns (Oamc)
+f173066 Four Cheese Panini With Basil Tomatoes
+f178567 Coconut Lime Rice
+f179227 Noodles, Cabbage and Onions - Halushki
+f181029 BBQ Cottage Cheese Stuffed Mushrooms
+f181128 Herbed-Yogurt Baked Tomatoes
+f184086 Fiesta Potato Pile
+f185261 Roasted Broccoli
+f185530 Sweet Potato Chips
+f187840 Asparagus With Wasabi-Mayonnaise Dip
+f188755 Sweet Peas and Mushrooms
+f189610 Pommes De Terre a L'etouffee (Pan Fried Potatoes)
+f191110 Pan-Fried Potatoes With Paprika and Lemon
+f191796 Tasty BBQ Tomatoes
+f193831 Ricardo's Herbed Potato Crisps
+f194054 Super Grilled Cheese Sandwiches
+f198470 Crock Pot Spinach Special
+f200525 Kartoffelpuree Meerrettich (Mashed Potatoes With Horseradish Cre
+f202490 Barefoot Contessa's Mashed Potatoes
+f203925 Spinach With Pine Nuts
+f204124 Seasoned Baked Fries
+f204213 Maple White Bean Bake
+f208095 Golden Basmati Rice
+f208297 Saffron Scented Fruity Yellow Rice - Rice Cooker
+f208572 Light and Healthy Cottage Cheese and Vegetable Salad or Sandwich
+f214736 Apple-Pear Salad With Lemon-Poppy Seed Dressing
+f214779 Kid-Friendly Brussels Sprouts
+f216207 Buttered Spinach and Rice
+f218867 Linda's Chunky Garlic Mashed Potatoes
+f221448 Mushrooms and Green Beans
+f222239 Einstein Bros Bagels Ultimate Toasted Cheese Sandwich
+f224407 Vegetable Enchiladas
+f226105 Pan Fried Broccoli
+f228831 Honey & Ginger Glazed Carrots
+f229407 Yellow Rice (Geelrys)
+f230652 Orange Rice - Rice Cooker
+f230902 Pacific Northwest Stir-Fried Asparagus & Sugar Snap Peas
+f231268 Stuffed Potatoes Weight Watchers Style
+f231601 Yellow Rice
+f231993 Mike's Potatoes
+f232890 Couscous With Moroccan Spices
+f233066 Roasted Potato Halves With Herb Sprigs
+f233697 Cheesy Potato Skins With Sun-Dried Tomatoes
+f235285 Mexican Squash
+f245529 Lemon-Butter Broccoli Spears
+f251173 Xtreme Green Cheesy Mashed Potatoes
+f251220 Kittencal's Fluffiest Scrambled Eggs
+f252964 Eggplant Curry
+f253668 Ecuadorean Potato Cakes With Peanut Sauce (Llapingachos)
+f254763 Kathy Casey's Sassy Red Chili & Chive Roasted Potatoes
+f258345 Low Fat " Mc Donald's" French Fries
+f267244 Oven-Roasted Cauliflower With Garlic, Olive Oil and Lemon
+f270287 Garlic Eggs Cooked on the Plate
+f272193 Easy Corn Fritters
+f274546 Microwave Parmesan Potatoes
+f276223 Whole Grain Mustard Aioli
+f276650 Garlicky Yellow Rice
+f276989 Easy Steamed Broccoli
+f278292 Asparagus With Mushrooms
+f278902 Broccoli With Lemon Butter
+f280594 Velveeta Ultimate Macaroni and Cheese
+f281560 Scrambled Eggs With Cheese
+f281604 Warm Potato Salad, Low Fat
+f285351 Garlic-Rosemary Mashed Potatoes
+f285397 Easy Green Chilli Relish
+f285693 Microwave Potatoes a La Helga
+f287218 Lemon Rice Pilaf
+f293262 Art's Funky Grilled Cheese
+f294090 Tasty Sauteed Green Beans & Red Onions
+f294141 Screamin' Green Beans
+f294371 Potato Squashers
+f297491 Mashed Potatoes With Roasted Garlic and Shallots
+f298465 Spicy Baked Beans
+f298871 Bird's Easy Sweet Corn
+f300856 Fluffy Scrambled Eggs - Lightened up a Bit
+f301267 Peppery Cheddar Crisps
+f304187 A Simple Greek Salad
+f306163 Mash Aloo (Indian Mashed Potatoes)
+f307642 Cauliflower and Olives (Greece)
+f307686 Platanos Fritos (Sauteed Plantains)
+f307727 Golden Panfried Mushrooms
+f307783 Mushroom Stroganoff With Mustard and Chive Mash
+f308293 Perfect Basic Brown Rice
+f309199 Beer Braised Onions
+f310204 Peruvian Rice
+f310983 Green & White Scrambled Eggs - or Scrambled Eggs With Cream
+f313115 Southwest Sauteed Corn
+f317201 Spice and Herb Marinade
+f319956 Southwestern Roasted Carrots
+f325943 Red Wine Mushrooms the Easy Way!!
+f326191 Buttermilk Mashed Potatoes With Country Mustard
+f327129 Quick and Easy Mini Russian Pizza
+f330212 Easy Pink Applesauce
+f332709 Stuffed Potato Skins
+f333744 Parmesan-Roasted Broccoli(Ina Garten)
+f337619 Penzey's Pasta With Spinach, Tomatoes, & Feta
+f343631 Slow-Simmered Bok Choy
+f344032 Brie and Easy
+f344826 Foolproof Traditional Mashed Potatoes
+f347707 Mustard Glazed Carrots
+f348809 Scalloped Potatoes for Two
+f349529 Weight Watchers Broccoli With Cheese Sauce
+f349775 Apple Pie Carrots
+f350971 Crispy Black Bean Tacos With Feta & Cabbage Slaw
+f351151 French-Toasted Cheese Sandwiches
+f360234 Basic Pasta Dough (No Egg)
+f362607 Quick Carrots With Garlic & Basil
+f366691 Creamy Guacamole
+f367341 Roasted Garlic Fingerling Potatoes
+f367913 Green Beans With Mushrooms
+f373326 Tortilla De Patatas -- Potato Omelet (Spain)
+f378287 Incredible Roasted Broccoli
+f378831 Zingy South-Western Potato Salad
+f381219 Marinated Mushrooms
+f385944 Pancakes (Oamc)
+f386809 Buttermilk Scalloped Potatoes
+f387011 Wes' Super Awesome Pea Salad
+f388875 Fresh Arrabiatta Sauce
+f394938 Nutty Warm Brussels Sprouts Salad
+f395959 Cream Corn
+f395968 Kfc Coleslaw
+f396645 Classic Chili Rellenos With Anaheim Peppers
+f398279 Italian Kale
+f401193 Asparagus With Creamy Dijon Sauce
+f403666 Roasted Garlic Mashed Potatoes
+f407334 Bakes Beans - "brilliant" - Vegan
+f408295 Saffron Yellow Rice Mix
+f409963 Approximately Aurelio's Pizza and Pasta Sauce
+f412356 Kathys Boiled Corn on the Cob
+f415661 Plain Bulgur
+f420756 Mustard and Mayonnaise Glazed Asparagus (Grilled)
+f422601 Grandma Jeannette's Red Cabbage
+f423248 Stuffed Picnic Loaf
+f427482 Norwegian Herbed Potatoes
+f428884 Mushy Peas
+f429463 Roasted Brussel Sprouts
+f429768 Velveeta Broccoli Rice Casserole
+f430878 Adas Polo - Persian Rice With Lentils
+f431561 Healthified Easy No-Yeast Thin Pizza Crust
+f435005 Garlic Lemon Potatoes
+f437421 Garlic Asparagus
+f438848 Green Lentils With Garlic & Onion (Madhur Jaffrey)
+f441475 Swiss Spaetzle (Very Easy Homemade Noodle)
+f443257 Oven-Fried Potato Wedges
+f447582 Tom's Oven Steak Fries
+f452556 Lemon and Herbs Marinade
+f453096 Italian Seasoned Fries (Low Fat)
+f456858 Tomato Topper for Burgers
+f456890 Oven Baked Italian Potatoes With Rosemary
+f459347 Brussels Sprouts With Garlic and Lemon
+f459492 Secret Burger Sauce
+f460399 Spicy Beetroot Relish
+f467927 Chili Onions
+f473793 Soy and Sriracha Glazed Brussels Sprouts
+f481917 Portuguese Rice
+f482308 Basted Eggs
+f482368 Portuguese Fried Potatoes (Batatas a Portuguesa)
+f482401 Patatas a Lo Pobre - Potatoes With Onion and Parsley - Spain
+f482761 Creamed Corn With Shallots
+f483086 Ensalada Valenciana
+f483458 Deviled Carrots
+f489767 Potato Salad With Cumin (Tourchi Batata, Tunisia)
+f490460 Vegetable Medley Saute
+f499776 Nora Ephron's Mashed Potatoes
+f502733 Fried Eggs With Cheese
+f503019 Caribbean Yellow Rice
+f503746 Pan Roasted Cajun Chickpeas
+f503970 Kickin' Cajun Seasoning Mix
+f504523 Sugar Browned Potatoes (Danish)
+f513746 Llapingachos Ecuatorianos (Ecuadorean Potato-And-Cheese Patties)
+f518670 Zero Carb Pizza
+f522871 Wasabi-Ae (Broccoli With Wasabi Sauce )
+f539284 Air Fryer Rosemary Potatoes

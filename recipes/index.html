@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crisper: vegetarian and vegan recipe finder</title>
+<meta name="description" content="Find vegetarian and vegan recipes by what you have: your appliances, your time and what's already in the kitchen.">
+<link rel="canonical" href="https://codybutryn.com/recipes/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codybutryn.com/recipes/">
+<meta property="og:title" content="Crisper: vegetarian and vegan recipe finder">
+<meta property="og:description" content="Find meatless recipes by your appliances, your time and what's already in the kitchen.">
+<meta property="og:image" content="https://codybutryn.com/assets/crisper.jpg">
+<meta name="theme-color" content="#2c1338">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232c1338'/><path d='M16 27c-6 0-9-4-9-9 0-6 4-8 9-8s9 2 9 8c0 5-3 9-9 9z' fill='%23ffd43b'/><path d='M16 11c0-4 2-6 6-7-1 4-2 6-6 7z' fill='%2364c08a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bagel+Fat+One&display=swap" rel="stylesheet">
+<link rel="preload" href="data/index.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../projects.html">Back to Extras</a>
+    <h1>Crisper</h1>
+    <p class="lede">Vegetarian and vegan recipes for the kitchen you already have.</p>
+    <form class="search" role="search" id="searchform">
+      <label class="sr" for="q">Search by dish or ingredient</label>
+      <input id="q" type="search" placeholder="Search a dish or ingredient" autocomplete="off" enterkeyhint="search">
+      <label class="switch"><input type="checkbox" id="vegan"><span>Vegan only</span></label>
+      <label class="switch"><input type="checkbox" id="zero"><span>Zero-waste</span></label>
+    </form>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <form class="panel" id="panel" aria-label="Filters">
+    <details class="group" open>
+      <summary><h2>What can you cook with?</h2><span class="picked" id="n-app"></span></summary>
+      <div class="body">
+        <div class="apps" id="apps"></div>
+        <p class="hint">You’ll only see recipes you can make with what you check. No-cook recipes always count.</p>
+      </div>
+    </details>
+    <details class="group" data-desk open>
+      <summary><h2>How much time?</h2><span class="picked" id="n-time"></span></summary>
+      <div class="body">
+        <fieldset><legend>Prep</legend><div class="chips" id="prep"></div></fieldset>
+        <fieldset><legend>Cooking</legend><div class="chips" id="cook"></div></fieldset>
+      </div>
+    </details>
+    <details class="group" data-desk open>
+      <summary><h2>What’s in your kitchen?</h2><span class="picked" id="n-st"></span></summary>
+      <div class="body">
+        <div class="row"><button type="button" class="link" id="st-all">Check all 20</button><button type="button" class="link" id="st-none">Uncheck all</button></div>
+        <div class="chips" id="staples"></div>
+        <button type="button" class="link" id="st-more" aria-expanded="false" aria-controls="staples2">Show 20 more</button>
+        <div class="chips" id="staples2" hidden></div>
+        <fieldset id="buyset"><legend>I’m willing to buy</legend><div class="chips" id="buy"></div></fieldset>
+        <p class="hint">Salt, pepper and water are assumed. One check covers every kind, so “plant milk” means almond, oat or soy.</p>
+      </div>
+    </details>
+    <button type="button" class="link reset" id="reset">Clear everything</button>
+  </form>
+
+  <section class="results" id="results" aria-label="Recipes">
+    <div class="bar">
+      <p class="count" id="count" role="status" aria-live="polite">Loading recipes</p>
+      <label class="sort">Sort <select id="sort"><option value="best">Best match</option><option value="quick">Quickest</option><option value="buy">Fewest to buy</option><option value="az">A to Z</option></select></label>
+    </div>
+    <p class="zero-note" id="zero-note" hidden>Zero-waste here means a recipe uses up leftovers or scraps, or only needs things you can buy loose or in glass and paper.</p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden></div>
+    <button type="button" class="more" id="more" hidden>Show more recipes</button>
+    <noscript><p>The recipe finder needs JavaScript turned on.</p></noscript>
+  </section>
+</main>
+
+<a class="jump" id="jump" href="#results"></a>
+
+<footer class="foot"><div class="wrap">
+  <p>Diet, appliance and zero-waste labels are worked out automatically from each recipe’s text. Check ingredients yourself if you have an allergy. Hard cheeses aren’t always vegetarian.</p>
+  <p id="credits"></p>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="d-title"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
