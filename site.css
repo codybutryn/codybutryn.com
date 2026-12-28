@@ -138,6 +138,11 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:16p
 .toy dl div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .toy dt{font-weight:600}
 .toy dd{color:var(--soft)}
+.price{font-size:32px;line-height:1;letter-spacing:-.03em;font-weight:650;color:var(--key);margin-top:16px}
+.soon{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--fill);font-weight:600}
+.terms div{display:grid;grid-template-columns:150px 1fr;gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}
+.terms dt{font-weight:600}
+.terms dd{color:var(--soft);max-width:60ch}
 
 @media(max-width:1000px){
   .page{display:block}
@@ -160,7 +165,7 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:16p
   .first,.sites,.three,.cv,.pieces,.toy{grid-template-columns:1fr}
   .first div{padding:0 20px 20px}
   .first img{aspect-ratio:1200/700}
-  .time>div{grid-template-columns:1fr}
+  .time>div,.terms div{grid-template-columns:1fr}
   .time>div>strong{order:-1;margin-bottom:6px}
 }
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.pieces img{transition:none}}

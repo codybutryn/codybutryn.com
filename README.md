@@ -12,11 +12,14 @@ Open any `.html` file in a browser and it runs.
 | `hiring.html` | "I'm hiring": experience, skills and education for employers |
 | `resume.html` | The full résumé. Prints to a clean two-page PDF |
 | `gallery.html` | Concepts, brand boards, ad creative and video |
-| `projects.html` | Personal projects, linking to the three below |
-| `site.css` | The styles for those five pages |
+| `projects.html` | Personal projects, linking to the shop and the five apps below |
+| `shop.html` | 3D print files, sold through Etsy. Each set says "Not on sale yet" until its listing is live; the comment beside it holds the button to swap in |
+| `site.css` | The styles for those six pages |
 | `lastferry/` | Last Ferry, a co-op survival game |
 | `recipes/` | Crisper, a vegetarian and vegan recipe finder |
 | `cards/` | Deal Me In, twelve card games and an open table for up to 12 people |
+| `wild-card/` | Wild Card, the rules to 87 card games. Copied from [codybutryn/Wild-Card](https://github.com/codybutryn/Wild-Card) |
+| `rewild/` | ReWild, a native-plant yard planner. Copied from [codybutryn/rewild](https://github.com/codybutryn/rewild) |
 
 ## The design
 
@@ -51,6 +54,18 @@ reads it.
 
 To add a piece to the gallery, copy an `<article>` in `gallery.html` and change its
 image, title, line of text and `data-cat` (`web`, `branding`, `ads` or `video`).
+
+## Wild Card and ReWild (`wild-card/`, `rewild/`)
+
+These are copies, so they don't update by themselves. To refresh one, copy over it from
+its own repository:
+
+- Wild Card: `index.html`, `sw.js`, `manifest.webmanifest` and `icons/`
+- ReWild: `index.html` and `assets/`
+
+After updating Wild Card, raise the number in `CACHE` in `wild-card/sw.js`. When it does,
+it clears every offline cache on codybutryn.com, not only its own. No other app here uses
+one today; if one ever does, limit that step to names starting with `deck-rules-`.
 
 ## Deal Me In (`cards/`)
 
