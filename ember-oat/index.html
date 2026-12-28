@@ -60,6 +60,7 @@ input[type=range]:focus-visible{outline:2px solid var(--amber);outline-offset:-6
 #cred{margin:0;font-size:13px;color:#b39a7c}#cred a{color:inherit}
 #dial button{padding-inline:2px;white-space:nowrap}
 #songs{display:flex;flex-wrap:wrap;gap:6px}#songs button,.seg button,.chip{border:1px solid var(--line);border-radius:22px;padding:4px 13px 0;font-size:15px;color:var(--soft)}#songs button[aria-pressed=true],.seg button[aria-pressed=true],.chip[aria-pressed=true]{color:var(--amber);border-color:var(--amber);background:rgba(255,190,107,.13)}
+#punch{margin:12px 6px 4px;padding-top:12px;border-top:1px solid var(--line)}#punch p{margin:8px 0 0}#stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#stamps i{width:30px;height:30px;border-radius:50%;border:2px dashed rgba(255,214,160,.45)}#stamps i.on{border:0;background:var(--amber);position:relative}#stamps i.on::after{content:"";position:absolute;inset:9px 8px 8px;border:2.5px solid #2a1a10;border-top:0;border-radius:0 0 7px 7px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
 .sheet{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,214,160,.3) transparent}
 #settleOpen{border-color:rgba(255,190,107,.55)!important;color:var(--amber)}#settleOpen span{font-variant-numeric:tabular-nums}
@@ -94,7 +95,7 @@ input[type=range]:focus-visible{outline:2px solid var(--amber);outline-offset:-6
 <div id="amb"><div id="ambInfo"><span id="ambSay" role="status"></span><span id="ambTimer" hidden></span><span id="ambClock"></span><span id="ambSong"></span></div><div id="ambBar"><button id="ambPlay">Pause music</button><button id="ambNext">Next song</button><button id="ambView">Change view</button><button id="ambBack">Back to the shop</button></div></div>
 <div id="night"></div>
 <div id="ui">
- <section class="sheet" id="settle" aria-label="Settle in" hidden><h2>Settle in</h2><p>Leave the shop on while you work or read. Pick a scene, or keep the room as it is.</p><div class="cards" id="scenes"></div><button id="asis">Settle in with the room as it is</button><div id="opts"></div><p id="keys">Keys: F settles in, P plays or pauses, N skips a song, M mutes. On a TV remote, press OK, then use the arrows.</p></section>
+ <section class="sheet" id="settle" aria-label="Settle in" hidden><h2>Settle in</h2><p>Leave the shop on while you work or read. Pick a scene, or keep the room as it is.</p><div class="cards" id="scenes"></div><button id="asis">Settle in with the room as it is</button><div id="opts"></div><div id="punch"><b>Your punch card</b><div id="stamps" role="img" aria-label="0 of 10 stamps"></div><p id="cardText"></p></div><p id="keys">Keys: F settles in, P plays or pauses, N skips a song, M mutes. On a TV remote, press OK, then use the arrows.</p></section>
  <div id="tip" role="status" hidden></div>
  <section class="sheet cards" id="seats" aria-label="Find a seat" hidden></section>
  <section class="sheet cards" id="menu" aria-label="Order a drink" hidden></section>

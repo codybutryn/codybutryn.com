@@ -58,6 +58,12 @@ reads it.
 To add a piece to the gallery, copy an `<article>` in `gallery.html` and change its
 image, title, line of text and `data-cat` (`web`, `branding`, `ads` or `video`).
 
+## Things that change daily
+
+Supper Club, Crisper, Deal Me In, Spore Print and Last Ferry each have one new thing a day,
+worked out from the date, so there is nothing to update. Saved recipes, streaks, stamps and
+records live in the visitor's own browser (`localStorage`) and are never sent anywhere.
+
 ## Ember & Oat (`ember-oat/`)
 
 Plain modules with no build step; three.js loads from jsDelivr. Stations and songs are the

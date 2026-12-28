@@ -61,6 +61,26 @@ export function makeSettle({ S, save, snd, still, hint, close, apply, restore })
   A.touring = () => A.on && S.set.cam === 'tour';
   A.jump = (id) => { shot = SHOTS.findIndex((s) => s.id === id); at = 0; dipped = false; }; // for testing
 
+  // ----- the punch card: one stamp for every focus block you finish -----
+  const CARD = 'ember-oat-card', dayNo = (d = new Date()) => Math.floor((d - d.getTimezoneOffset() * 60000) / 864e5);
+  const card = (() => { try { return Object.assign({ stamps: 0, days: {} }, JSON.parse(localStorage.getItem(CARD) || '{}')); } catch { return { stamps: 0, days: {} }; } })();
+  const long = (m) => (m < 60 ? `${m} min` : `${m / 60 | 0} hr${m % 60 ? ` ${m % 60} min` : ''}`);
+  function stamp(min) {
+    const n = dayNo(); card.stamps++; card.days[n] = (card.days[n] || 0) + min;
+    for (const k in card.days) if (k < n - 60) delete card.days[k];
+    try { localStorage.setItem(CARD, JSON.stringify(card)); } catch { /* private window */ }
+    drawCard();
+    return card.stamps % 10 ? '' : ' Your punch card is full. The next drink is on the house.';
+  }
+  function drawCard() {
+    const n = dayNo(), week = Array.from({ length: 7 }, (_, i) => card.days[n - 6 + i] || 0), sum = week.reduce((a, b) => a + b, 0), full = card.stamps / 10 | 0, on = card.stamps % 10;
+    let run = 0; for (let d = card.days[n] ? n : n - 1; card.days[d]; d--) run++;
+    $('cardText').textContent = !card.stamps ? 'Finish a focus block and it gets stamped here. Ten fills the card.' : [`Today: ${long(card.days[n] || 0)}.`, `Past week: ${long(sum)}.`, run > 1 ? `${run} days in a row.` : '', full ? `${full} full card${full > 1 ? 's' : ''}.` : ''].filter(Boolean).join(' ');
+    $('stamps').replaceChildren(...Array.from({ length: 10 }, (_, i) => el('i', { className: i < on ? 'on' : '' })));
+    $('stamps').setAttribute('aria-label', `${on} of 10 stamps`);
+  }
+  A.stamp = stamp;
+
   // ----- focus timer -----
   function focus(kind) { T = TIMERS[kind] ? { kind, rest: false, end: Date.now() + TIMERS[kind][0] * 60000, done: 0 } : null; if (T) say(`Focus for ${TIMERS[kind][0]} minutes`); paint(); tick(); }
   const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
@@ -81,7 +101,7 @@ export function makeSettle({ S, save, snd, still, hint, close, apply, restore })
   A.song = song;
   function tick() {
     const now = Date.now(), d = new Date();
-    if (T && now >= T.end) { const [w, r] = TIMERS[T.kind]; if (!T.rest) T.done++; T.rest = !T.rest; T.end = now + (T.rest ? r : w) * 60000; snd.chime(); say(T.rest ? `Time for a ${r}-minute break. That's ${T.done} done.` : 'Back to it', 10); A.phase?.(T.rest); }
+    if (T && now >= T.end) { const [w, r] = TIMERS[T.kind]; let more = ''; if (!T.rest) { T.done++; more = stamp(w); } T.rest = !T.rest; T.end = now + (T.rest ? r : w) * 60000; snd.chime(); say(T.rest ? `Time for a ${r}-minute break. That's ${T.done} done.${more}` : 'Back to it', 10); A.phase?.(T.rest); }
     if (sleepAt) { if (!faded && now > sleepAt - 45000) { faded = true; snd.fade(0.0001, Math.max(1, (sleepAt - now) / 1000)); } if (now >= sleepAt) nod(); }
     const l = label(); $('settleT').textContent = l || 'Settle in'; $('ambTimer').textContent = l; $('ambTimer').hidden = !l; $('ambClock').textContent = clockText(d); document.title = l ? `${l} · Ember & Oat` : 'Ember & Oat coffee shop';
     // Nudge the words about so they never burn into a TV
@@ -104,7 +124,7 @@ export function makeSettle({ S, save, snd, still, hint, close, apply, restore })
   function paint() { pickers.forEach((f) => f()); body.classList.toggle('clock', S.set.clock); }
   $('ambBack').onclick = leave; $('ambPlay').onclick = () => (snd.radio.on ? snd.stop() : snd.play()); $('ambNext').onclick = () => snd.next();
   $('ambView').onclick = () => { if (S.set.cam !== 'tour') { S.set.cam = 'tour'; save(); paint(); at = 0; return; } if (list().length > 1) at = Math.max(at, LONG - DIP); };
-  paint(); tick();
+  drawCard(); paint(); tick();
   return A;
 }
 

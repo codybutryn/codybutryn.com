@@ -30,6 +30,8 @@
       <input id="q" type="search" placeholder="Search a dish or ingredient" autocomplete="off" enterkeyhint="search">
       <label class="switch"><input type="checkbox" id="vegan"><span>Vegan only</span></label>
       <label class="switch"><input type="checkbox" id="zero"><span>Zero-waste</span></label>
+      <label class="switch"><input type="checkbox" id="saved"><span id="n-saved">Saved</span></label>
+      <button type="button" class="listbtn" id="listbtn">Shopping list</button>
     </form>
   </div>
 </header>
@@ -70,6 +72,7 @@
       <label class="sort">Sort <select id="sort"><option value="best">Best match</option><option value="quick">Quickest</option><option value="buy">Fewest to buy</option><option value="az">A to Z</option></select></label>
     </div>
     <p class="zero-note" id="zero-note" hidden>Zero-waste here means a recipe uses up leftovers or scraps, or only needs things you can buy loose or in glass and paper.</p>
+    <section class="tonight" id="tonight" aria-label="Tonight’s idea" hidden></section>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden></div>
     <button type="button" class="more" id="more" hidden>Show more recipes</button>
@@ -85,6 +88,7 @@
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="d-title"></dialog>
+<dialog id="shop" aria-labelledby="s-title"></dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>
