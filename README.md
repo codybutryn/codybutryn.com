@@ -3,14 +3,18 @@
 The portfolio site of Cody Butryn — growth marketer, web designer, and founder,
 Milwaukee, Wisconsin.
 
-Three hand-coded static pages. No framework, no build step, no dependencies.
-Open any `.html` file in a browser and it runs.
+Four hand-coded static pages, plus two self-contained apps hosted alongside them.
+No framework, no build step, no dependencies. Open any `.html` file in a browser
+and it runs.
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The estimate — positioning, scope of work, five completed work orders, contact |
 | `gallery.html` | The flat file — concepts, brand boards, ad creative, video |
 | `resume.html` | The résumé — prints straight to PDF via the browser |
+| `extras.html` | The schedule of extras — the two apps below, with links into them |
+| `wild-card/` | [Wild Card](https://github.com/codybutryn/Wild-Card) — rules for 87 card games |
+| `rewild/` | [ReWild](https://github.com/codybutryn/rewild) — native-planting field list |
 
 ## The design
 
@@ -43,11 +47,35 @@ as-is. `_headers` sets security headers and asset caching.
 ## Editing
 
 Each page carries its own `<style>` block; there is no shared stylesheet, so a
-token change must be applied to all three files in the same edit. `DESIGN.md`
+token change must be applied to all four files in the same edit. `DESIGN.md`
 documents this as a known maintenance constraint.
 
 To add a piece to the gallery, copy a `.gcard` block in `gallery.html` and set its
 image `src`, title, tag, and `data-cat` (`web` | `branding` | `ads` | `video`).
+
+### The hosted apps
+
+`wild-card/` and `rewild/` are **copies**, not links — the files are served from
+this domain, so each app works offline and installs to a home screen under
+`codybutryn.com`. The trade is that they do not update themselves. When either
+upstream repo changes, refresh the copy:
+
+```bash
+# Wild Card — only what the browser needs; its tools/ and tests stay upstream
+git clone --depth 1 https://github.com/codybutryn/Wild-Card /tmp/wc
+cp /tmp/wc/index.html /tmp/wc/sw.js /tmp/wc/manifest.webmanifest wild-card/
+cp -r /tmp/wc/icons wild-card/
+
+# ReWild
+git clone --depth 1 https://github.com/codybutryn/rewild /tmp/rw
+cp /tmp/rw/index.html rewild/
+cp -r /tmp/rw/assets rewild/
+```
+
+Both apps use only relative paths, which is what lets them sit in a
+subdirectory. Wild Card registers a service worker scoped to `./`, so it caches
+`/wild-card/` only and never touches the rest of the site. After updating it,
+bump `CACHE` in `wild-card/sw.js` or returning visitors keep the old copy.
 
 ## License
 
