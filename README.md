@@ -8,26 +8,21 @@ Open any `.html` file in a browser and it runs.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The estimate — positioning, scope of work, five completed work orders, contact |
-| `gallery.html` | The flat file — concepts, brand boards, ad creative, video |
-| `resume.html` | The résumé — prints straight to PDF via the browser |
-| `projects.html` | Extras: personal projects, linked from the Extras tab |
+| `index.html` | "I need a website": the offer, results, five projects, process, contact |
+| `hiring.html` | "I'm hiring": experience, skills and education for employers |
+| `resume.html` | The full résumé. Prints to a clean two-page PDF |
+| `gallery.html` | Concepts, brand boards, ad creative and video |
+| `projects.html` | Personal projects, linking to the three below |
+| `site.css` | The styles for those five pages |
 | `lastferry/` | Last Ferry, a co-op survival game |
 | `recipes/` | Crisper, a vegetarian and vegan recipe finder |
 | `cards/` | Deal Me In, twelve card games and an open table for up to 12 people |
 
 ## The design
 
-The site is built as a contractor's carbonless estimate form: printed carbon-blue
-rules and caps labels, typed Courier fill-ins, one red stamp ink carrying every
-state. Proof arrives as line items and stamped totals rather than as a case-study
-scroll — the argument being that the audience already signs this piece of paper.
-
-The full system — tokens, type ramp, elevation rules, component grammar — is
-recorded in [DESIGN.md](DESIGN.md), derived from the shipped code rather than from
-intentions. Product truth lives in [PRODUCT.md](PRODUCT.md).
-
-Both were produced with [Impeccable](https://github.com/pbakaus/impeccable).
+"Two doors": a rail on the left stays the same on every page and asks why the
+visitor came. The page beside it answers. Details are in [DESIGN.md](DESIGN.md);
+audience and facts are in [PRODUCT.md](PRODUCT.md).
 
 ## Running it locally
 
@@ -40,18 +35,22 @@ npx http-server -p 8317 -c-1
 
 ## Deployment
 
-Deployed on Cloudflare Pages, built from this repository's default branch.
-There is no build command and no output directory — Pages serves the repo root
-as-is. `_headers` sets security headers and asset caching.
+Served by Cloudflare as static files from the repo root, with no build command.
+`_headers` sets security headers and image caching. `.assetsignore` lists files that
+stay in the repo but are not served on the website.
 
 ## Editing
 
-Each page carries its own `<style>` block; there is no shared stylesheet, so a
-token change must be applied to all three files in the same edit. `DESIGN.md`
-documents this as a known maintenance constraint.
+Colors, type and layout live in `site.css`. The rail and footer are repeated in each
+page, so a change to either goes in all five files.
 
-To add a piece to the gallery, copy a `.gcard` block in `gallery.html` and set its
-image `src`, title, tag, and `data-cat` (`web` | `branding` | `ads` | `video`).
+Images in `assets/` are cached for a year, so give a changed image a new file name.
+
+Keep `resume.html` at the same address with its text inside `<main>`. Another tool
+reads it.
+
+To add a piece to the gallery, copy an `<article>` in `gallery.html` and change its
+image, title, line of text and `data-cat` (`web`, `branding`, `ads` or `video`).
 
 ## Deal Me In (`cards/`)
 
