@@ -12,7 +12,7 @@ Open any `.html` file in a browser and it runs.
 | `hiring.html` | "I'm hiring": experience, skills and education for employers |
 | `resume.html` | The full résumé. Prints to a clean two-page PDF |
 | `gallery.html` | Concepts, brand boards, ad creative and video |
-| `projects.html` | Personal projects, linking to the shop and the six apps below |
+| `projects.html` | Personal projects, linking to the shop and the eight apps below |
 | `shop.html` | 3D print files, sold through Etsy. Each set says "Not on sale yet" until its listing is live; the comment beside it holds the button to swap in |
 | `site.css` | The styles for those six pages |
 | `lastferry/` | Last Ferry, a co-op survival game |
@@ -20,6 +20,8 @@ Open any `.html` file in a browser and it runs.
 | `cards/` | Deal Me In, twelve card games and an open table for up to 12 people |
 | `wild-card/` | Wild Card, the rules to 87 card games. Copied from [codybutryn/Wild-Card](https://github.com/codybutryn/Wild-Card) |
 | `ember-oat/` | Ember & Oat, a 3D coffee shop to leave on in the background |
+| `supper-club/` | Supper Club, five party games shown on a TV and played from phones |
+| `spore-print/` | Spore Print, a mushroom designer that makes 3D print files |
 | `rewild/` | ReWild, a native-plant yard planner. Copied from [codybutryn/rewild](https://github.com/codybutryn/rewild) |
 
 ## The design
@@ -64,6 +66,20 @@ camera views are in `js/settle.js`. Songs load whole rather than streaming, beca
 host doesn't answer range requests and Safari needs those to stream, so keep each one under
 about 6 MB. Every song is CC0 or CC BY 4.0; the credits at the bottom of the Radio panel
 are required for the CC BY ones, so update them when you change a song.
+
+## Supper Club (`supper-club/`)
+
+One page plays both parts: the TV that hosts and the phones that join. They connect straight
+to each other with PeerJS (shared with Deal Me In, in `cards/vendor/`), so there is no server
+to run. Prompts are in `js/prompts.js`, Fish Story facts in `js/facts.js`, trivia in
+`js/trivia.js`: add a line to add a question. Games are in `js/games.js`.
+
+## Spore Print (`spore-print/`)
+
+Designs become solids in `js/shape.js` using manifold-3d, and `js/files.js` writes STL and 3MF;
+both run in the browser. three.js and manifold-3d load from jsDelivr. Sizes and limits are
+`RANGES` in `js/shape.js`, set so every piece fits a 180 × 180 mm bed. To stop offering free
+files, set `FREE_FILES` to `false` at the top of `js/main.js`; designing and sharing still work.
 
 ## Wild Card and ReWild (`wild-card/`, `rewild/`)
 
