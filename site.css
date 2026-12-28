@@ -43,6 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reach a:not(.btn){display:flex;min-height:44px;align-items:center;font-weight:500;text-decoration:none}
 .reach a:not(.btn):hover{text-decoration:underline}
 .reach .btn{width:100%;margin-bottom:8px}
+@media(min-width:1001px) and (max-height:780px){.rail>div{padding-top:24px;padding-bottom:16px}.doors{gap:8px;padding:12px 0}.doors a{padding:10px 16px}}
 @media(max-height:680px){.rail>div{height:auto;min-height:100vh}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:10px;background:var(--hot);color:#1d0b05;font-weight:650;text-decoration:none}
@@ -150,6 +151,7 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:16p
   .what{margin-top:8px;font-size:17px}
   .doors{grid-template-columns:1fr 1fr;margin:0;padding:18px 0 0}
   .doors a{padding:14px}
+  .doors a:nth-child(3){grid-column:1/-1}
   .doors strong{font-size:18px}
   .reach{display:none}
   .sub .what,.sub .doors span{display:none}
