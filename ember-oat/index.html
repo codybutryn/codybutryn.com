@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ember &amp; Oat coffee shop</title>
+<meta name="description" content="A cozy 3D coffee shop to leave on while you work or read. Crackling fire, rain on the window, lo-fi, jazz and piano, a focus timer and a sleep timer.">
+<link rel="canonical" href="https://codybutryn.com/ember-oat/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codybutryn.com/ember-oat/"><meta property="og:title" content="Ember &amp; Oat coffee shop">
+<meta property="og:description" content="A cozy 3D coffee shop to leave on while you work or read. Crackling fire, rain on the window, lo-fi, jazz and piano, a focus timer and a sleep timer.">
+<meta property="og:image" content="https://codybutryn.com/assets/ember-oat-1280.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0605">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%232a130a"/><path d="M7 14h15v6a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5zM22 16h1.500a2.800 2.800 0 0 1 0 5.600H22M12 11c-1.500-2 1.500-3 0-5M17 11c-1.500-2 1.500-3 0-5" stroke="%23ffbe6b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0605;--ink:#fbefdc;--soft:#d9c3a5;--red:#a5141d;--amber:#ffbe6b;--panel:rgba(24,12,8,.88);--line:rgba(255,214,160,.22)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.3 "Josefin Sans","Century Gothic",Futura,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(6,3,2,.62))}
+#wait{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:22px;background:radial-gradient(circle at 50% 46%,#2a130a,#070403 62%);transition:opacity 1s;font-size:clamp(20px,2vw,26px);text-align:center;padding:20px}#wait.gone{opacity:0;pointer-events:none}
+#wait svg{width:120px;overflow:visible}#wait path{fill:none;stroke:#ffbe6b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}#wait .st{stroke:#ffe2b8;stroke-width:2.6;animation:st 2.6s ease-in-out infinite}#wait .st:nth-child(3){animation-delay:.5s}#wait .st:nth-child(4){animation-delay:1s}
+@keyframes st{0%{opacity:0;transform:translateY(6px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
+#top{position:fixed;left:0;right:0;top:0;padding:14px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;transition:opacity .8s;z-index:4}#top>*{pointer-events:auto}#top div{display:flex;gap:8px}
+#top button{background:rgba(18,9,6,.66);border:1px solid var(--line);border-radius:23px;height:46px;padding:0 15px;display:flex;align-items:center;gap:9px}#top button span{padding-top:4px}#top svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}#top button[aria-expanded=true]{border-color:var(--amber);color:var(--amber)}
+#sound .x,#sound.off .on{display:none}#sound.off .x{display:block}
+#mixer{max-width:460px;padding:12px 18px 6px}#faders{display:grid}#faders label{display:grid;white-space:nowrap;grid-template-columns:110px minmax(0,1fr) 34px;align-items:center;gap:12px;height:44px;color:var(--soft);font-size:16px}#faders span,#faders output{padding-top:4px}#faders output{text-align:right;font-variant-numeric:tabular-nums}#faders .big{color:var(--ink);font-size:17px}#faders .big span{font-weight:600}#faders label:not(.big) span{padding-left:12px}#faders label:last-child{border-top:1px solid var(--line)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(90deg,#e8551c,var(--amber)) 0/var(--v) 100% no-repeat,rgba(255,225,190,.22)}
+input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:linear-gradient(90deg,#e8551c,var(--amber)) 0/var(--v) 100% no-repeat,rgba(255,225,190,.22)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fbe3b8;border:2px solid #7a3a14}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fbe3b8;border:2px solid #7a3a14}
+input[type=range]:focus-visible{outline:2px solid var(--amber);outline-offset:-6px;border-radius:12px}
+#mute{color:var(--amber);padding:4px 0 0}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:44px 12px 16px;display:grid;gap:10px;justify-items:center;pointer-events:none;transition:opacity .8s;z-index:4}#ui>*{pointer-events:auto}
+.idle #ui,.idle #top{opacity:0}.idle #ui>*,.idle #top>*{pointer-events:none}
+.row{display:flex;gap:8px;justify-content:center;max-width:100%}
+.row button{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:4px 17px 0;white-space:nowrap}.row button[aria-expanded=true]{border-color:var(--amber);color:var(--amber)}
+#act{background:var(--red);border-color:#d8474c;color:var(--ink);font-weight:600;padding-inline:22px}#act:active{transform:scale(.97)}
+.sheet{width:100%;max-width:720px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px}
+.card{text-align:left;border-radius:12px;padding:11px 12px 7px;border:1px solid transparent;display:grid;gap:2px;align-content:start}.card b{font-weight:600}.card small{color:var(--soft);font-size:15px;line-height:1.2}.card:hover,.pic:hover{background:rgba(255,190,107,.08)}
+.card[aria-pressed=true],.pic[aria-pressed=true]{background:rgba(255,190,107,.13);border-color:var(--amber)}
+#tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}#tabs button{padding:4px 13px 0;color:var(--soft);border-bottom:2px solid transparent;white-space:nowrap}#tabs button[aria-selected=true]{color:var(--amber);border-color:var(--amber)}
+.strip{display:flex;gap:4px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;overscroll-behavior:contain;min-height:112px;align-items:start}.strip p{margin:auto;color:var(--soft);padding:0 12px;text-align:center}
+.pic{flex:0 0 88px;display:grid;justify-items:center;gap:7px;padding:7px 3px 5px;border-radius:12px;font-size:14px;line-height:1.1;color:var(--soft);border:1px solid transparent}.pic[aria-pressed=true]{color:var(--ink)}.pic canvas{width:66px;height:66px;object-fit:cover;border-radius:9px;background:#1a0f0a}
+.dot,.none{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,230,190,.35);display:block}.none{background:linear-gradient(135deg,transparent 48.5%,var(--soft) 48.5% 51.5%,transparent 51.5%)}
+.tog{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px;text-align:left;display:grid;gap:3px;margin:6px 2px}.tog small{color:var(--soft);font-size:15px}.tog[aria-pressed=true]{border-color:var(--amber);background:rgba(255,190,107,.13)}
+.acts{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:15px;padding-left:6px}.acts button{color:var(--amber);padding:4px 9px 0}
+#crewL{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}#crewL .pic{flex-basis:100px}#crewL canvas{width:84px;height:84px}
+.pin{position:fixed;left:0;top:0;width:44px;height:44px;padding:0;z-index:3}.pin::before{content:"";position:absolute;inset:11px;border-radius:50%;background:rgba(255,190,107,.32);border:2px solid var(--amber);box-shadow:0 0 16px rgba(255,180,90,.8);animation:pin 2.2s ease-in-out infinite}.pin[aria-pressed=true]::before{background:var(--amber);inset:8px}
+@keyframes pin{50%{transform:scale(1.16)}}#pins{display:none}.deco #pins{display:block}
+#tip,#label{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:8px 17px 5px;text-align:center}#tip{pointer-events:none;max-width:92vw}#label{position:fixed;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;font-size:16px;padding:5px 14px 2px;z-index:3}
+#tuner{max-width:560px;padding:14px 18px 10px}#tuner:not([hidden]){display:grid;gap:8px}
+#dial{position:relative;height:58px;border-radius:10px;background:linear-gradient(#ffcf86,#f0a24a);box-shadow:inset 0 2px 10px rgba(90,35,0,.55);display:grid;grid-template-columns:repeat(var(--n,5),1fr);overflow:hidden}
+#dial button{color:#3a1806;font-weight:600;padding:12px 0 0;height:58px;z-index:1;opacity:.76}#dial button[aria-checked=true]{opacity:1}#dial::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:repeating-linear-gradient(90deg,#5a2a0c 0 1px,transparent 1px 11px);opacity:.6}
+#needle{position:absolute;top:0;bottom:0;width:2px;background:#b01018;left:4%;transition:left .5s cubic-bezier(.3,1.3,.5,1)}
+#now{display:flex;justify-content:space-between;align-items:center;gap:8px}#now p{margin:0;padding-top:4px}#now small{display:block;color:var(--soft);font-size:15px}#now div{display:flex;flex:none}#now button{padding:4px 12px 0;color:var(--amber)}
+#cred{margin:0;font-size:13px;color:#b39a7c}#cred a{color:inherit}
+#dial button{padding-inline:2px;white-space:nowrap}
+#songs{display:flex;flex-wrap:wrap;gap:6px}#songs button,.seg button,.chip{border:1px solid var(--line);border-radius:22px;padding:4px 13px 0;font-size:15px;color:var(--soft)}#songs button[aria-pressed=true],.seg button[aria-pressed=true],.chip[aria-pressed=true]{color:var(--amber);border-color:var(--amber);background:rgba(255,190,107,.13)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.sheet{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,214,160,.3) transparent}
+#settleOpen{border-color:rgba(255,190,107,.55)!important;color:var(--amber)}#settleOpen span{font-variant-numeric:tabular-nums}
+#settle{padding:14px}#settle h2{margin:0 0 2px 12px;font-size:20px;font-weight:600}#settle>p{margin:0 0 8px 12px;color:var(--soft);font-size:16px}#scenes,#sky{grid-template-columns:repeat(3,1fr)}#scenes .card{border-color:var(--line)}
+#asis{width:100%;margin:8px 0 6px;background:var(--red);border-radius:23px;padding-top:4px;font-weight:600}
+.opt{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:center;gap:10px;min-height:52px;padding:4px 12px 0;border-top:1px solid var(--line);font-size:16px;color:var(--soft)}.opt>span{padding-top:4px}.seg{display:flex;flex-wrap:wrap;gap:6px}
+#keys{margin:8px 12px 2px!important;font-size:14px!important}
+#dim,#veil,#night{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}#dim{z-index:2}#veil{z-index:2;transition:opacity 1.4s ease}#veil.dip{opacity:1}
+#night{z-index:8;transition:opacity 4s}.night #night{opacity:1;pointer-events:auto;cursor:none}
+#amb{position:fixed;inset:0;z-index:5;pointer-events:none;visibility:hidden}.amb #amb{visibility:visible}
+.amb #ui,.amb #top,.amb #label{visibility:hidden}.amb #c{cursor:none}.amb.show #c{cursor:default}
+#ambInfo{position:absolute;left:clamp(22px,3.4vw,64px);bottom:clamp(22px,4.4vh,54px);display:grid;gap:2px;text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.7);transition:transform 3s}
+#ambClock{font-size:clamp(34px,3.6vw,76px);line-height:1;display:none;font-variant-numeric:tabular-nums}.clock #ambClock{display:block}#ambTimer{font-size:clamp(18px,1.5vw,30px);color:var(--amber);font-variant-numeric:tabular-nums}
+#ambSay,#ambSong{font-size:clamp(17px,1.3vw,26px);color:var(--ink);opacity:0;transition:opacity 1s}.says #ambSay,.show #ambSong,.newsong #ambSong{opacity:1}#ambSong::before{content:"♪  ";color:var(--amber)}
+#ambBar{position:absolute;right:clamp(16px,3vw,56px);bottom:clamp(18px,4vh,50px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;opacity:0;transition:opacity .6s;pointer-events:none}.show #ambBar{opacity:1;pointer-events:auto}
+#ambBar button{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:4px 17px 0;min-height:46px}#ambBack{background:var(--red)!important}
+@media(min-width:1700px) and (min-height:900px){#top,#ui,#ambBar{zoom:1.22}}
+@media(max-width:700px){#scenes,#sky{grid-template-columns:1fr 1fr}.opt{grid-template-columns:104px minmax(0,1fr);font-size:15px}.seg button{padding-inline:10px;font-size:14px}#ambBar{left:16px;justify-content:center}#ambInfo{bottom:auto;top:26px}#dial button{font-size:14px}}
+#settleOpen{white-space:nowrap}
+@media(max-width:560px){#top [data-open=sky] span{display:none}#top button{padding-inline:12px}#top{padding:10px}.row{gap:5px}.row button{padding-inline:12px;font-size:16px}#act{padding-inline:14px}.cards{grid-template-columns:1fr 1fr}.card{padding:9px 9px 5px}.card small{font-size:14px}}
+@media(max-width:374px){.row{flex-wrap:wrap}}
+@media(max-height:430px){#ui{padding-top:10px;gap:6px}.card small{display:none}.strip{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" aria-label="A cozy coffee shop with a fireplace, a window seat and a counter"></canvas><div id="shade"></div><div id="dim"></div><div id="veil"></div>
+<div id="wait" role="status"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 50h50v18a18 18 0 0 1-18 18H38a18 18 0 0 1-18-18zM70 56h6a9 9 0 0 1 0 18h-7M12 94h66"/><path class="st" d="M33 38c-5-7 5-11 0-19"/><path class="st" d="M45 38c-5-7 5-11 0-19"/><path class="st" d="M57 38c-5-7 5-11 0-19"/></svg><span id="waitT">Unlocking the door</span></div>
+<div id="pins"></div><div id="label" hidden></div>
+<div id="top"><button data-open="crew" aria-expanded="false" aria-label="Choose who to play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4zM10 11.500v.6M14 11.500v.6M10.800 14.500q1.200 1 2.400 0"/></svg><span id="whoT"></span></button>
+ <div><button id="settleOpen" data-open="settle" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2"/></svg><span id="settleT">Settle in</span></button><button data-open="sky" aria-expanded="false" aria-label="Weather outside"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.500a4 4 0 0 1 .3-8 5.200 5.200 0 0 1 10 1.500 3.300 3.300 0 0 1-.3 6.500zM8.500 18.500l-.8 2M12.500 18.500l-.8 2M16.500 18.500l-.8 2"/></svg><span>Weather</span></button><button id="sound" data-open="mixer" aria-expanded="false" aria-label="Sound levels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div></div>
+<div id="amb"><div id="ambInfo"><span id="ambSay" role="status"></span><span id="ambTimer" hidden></span><span id="ambClock"></span><span id="ambSong"></span></div><div id="ambBar"><button id="ambPlay">Pause music</button><button id="ambNext">Next song</button><button id="ambView">Change view</button><button id="ambBack">Back to the shop</button></div></div>
+<div id="night"></div>
+<div id="ui">
+ <section class="sheet" id="settle" aria-label="Settle in" hidden><h2>Settle in</h2><p>Leave the shop on while you work or read. Pick a scene, or keep the room as it is.</p><div class="cards" id="scenes"></div><button id="asis">Settle in with the room as it is</button><div id="opts"></div><p id="keys">Keys: F settles in, P plays or pauses, N skips a song, M mutes. On a TV remote, press OK, then use the arrows.</p></section>
+ <div id="tip" role="status" hidden></div>
+ <section class="sheet cards" id="seats" aria-label="Find a seat" hidden></section>
+ <section class="sheet cards" id="menu" aria-label="Order a drink" hidden></section>
+ <section class="sheet cards" id="sky" aria-label="Weather outside" hidden></section>
+ <section class="sheet" id="mixer" aria-label="Sound levels" hidden><div id="faders"></div><div class="chips"><button id="mute" aria-pressed="false">Mute everything</button><button id="keep" class="chip">Keep playing in other tabs</button></div></section>
+ <section class="sheet" id="crew" aria-label="Choose who to play" hidden><div id="crewL"></div></section>
+ <section class="sheet" id="tray" aria-label="Decorate" hidden><div id="tabs" role="tablist"><button role="tab" data-t="things">Things</button><button role="tab" data-t="walls">Walls</button><button role="tab" data-t="chairs">Chairs</button><button role="tab" data-t="rugs">Rug</button><button role="tab" data-t="lights">Lights</button></div><div id="items" class="strip"></div><div class="acts"><span id="tidyT"></span><span><button id="surprise">Surprise me</button><button id="clear">Clear things</button></span></div></section>
+ <section class="sheet" id="tuner" aria-label="Radio" hidden><div id="dial" role="radiogroup" aria-label="Station"><span id="needle"></span></div><div id="now"><p><span id="song"></span><small id="sub"></small></p><div><button id="play">Play</button><button id="next">Next</button></div></div>
+  <div id="songs" role="group" aria-label="Songs"></div><div class="chips"><button id="crackle" class="chip">Vinyl crackle</button></div>
+  <p id="cred">Lo-fi by HoliznaCC0 and “Calm Fireplace Guitar” by ShggothSlave, both public domain (CC0). Bach by <a href="https://kimikoishizaka.bandcamp.com/">Kimiko Ishizaka</a> and Chopin from <a href="https://musopen.org/">Musopen</a>, both CC0. All songs marked Kevin MacLeod are from <a href="https://incompetech.com">incompetech.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rain: <a href="https://freesound.org/people/alex36917/sounds/524605/">alex36917</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, looped. Café chatter: <a href="https://archive.org/details/aporee_27250_31400">udo noll</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, softened and looped. Wind: felix.blume. Lantern, books and clock scans: <a href="https://polyhaven.com">Poly Haven</a>. More by <a href="../projects.html">Cody Butryn</a>.</p></section>
+ <div class="row"><button id="act">Find a seat</button><button data-open="menu" aria-expanded="false">Order</button><button data-open="tray" aria-expanded="false">Decorate</button><button data-open="tuner" aria-expanded="false">Radio</button></div>
+</div>
+<script>setTimeout(function(){if(!window.__shop)document.getElementById('waitT').textContent='Still opening. If nothing happens, this browser may be too old for the shop. Try a laptop, or a newer TV.';},30000);</script>
+<script type="module" src="js/main.js"></script>
+</body></html>
