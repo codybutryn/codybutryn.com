@@ -1,6 +1,6 @@
 # Design: Two doors
 
-**Idea.** One person, two audiences. The rail asks "I need a website" or "I'm hiring", and the page beside it changes.
+**Idea.** One person, two audiences. The rail asks "I need a website" or "I'm hiring", and the page beside it changes. A third, quieter stop, "Things I build for fun", sits under them.
 
 **Layout.** The rail is 27% wide and stays in place on desktop. Under 1000px it becomes a header, and Call and Email buttons stay at the bottom of the screen.
 
