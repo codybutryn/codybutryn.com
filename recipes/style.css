@@ -153,3 +153,29 @@ dialog::backdrop{background:rgba(28,10,37,.72)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.top,.panel,.results,.foot,.jump,.shut,.go{display:none!important}dialog{position:static;max-height:none;width:auto}.scroll{overflow:visible}}
+
+/* saved, made, shopping list, tonight's idea */
+.listbtn{height:3.1rem;padding:0 1.1rem;border-radius:12px;border:2px solid #7c5a8d;background:none;color:#fff;font-weight:600}
+.listbtn:hover{background:var(--plum-2)}
+.tag.mine{left:auto;right:.6rem;background:var(--lemon);color:var(--plum)}
+.keep{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.2rem}
+.keep button,.plain{min-height:2.75rem;padding:.4rem 1.2rem;border-radius:11px;border:2px solid var(--plum-2);background:none;color:var(--plum-2);font-weight:600}
+.keep button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--lemon)}
+.keep p{font-size:.95rem;color:var(--soft)}
+.plain{margin-top:1rem}.plain:disabled{border-color:var(--leaf);color:var(--leaf);cursor:default}
+.buylist{list-style:none;margin:0;padding:0}
+.buylist label{display:flex;gap:.8rem;align-items:center;min-height:2.75rem;border-bottom:1px solid var(--line);cursor:pointer}
+.buylist input{width:1.35rem;height:1.35rem;flex:none;accent-color:var(--leaf)}
+.buylist input:checked+span{text-decoration:line-through;color:var(--soft)}
+.addone{display:flex;gap:.6rem;margin-top:1.4rem}
+.addone input{flex:1;min-width:0;height:2.75rem;border:1.5px solid var(--line);border-radius:11px;padding:0 1rem;background:#fff}
+.addone button{height:2.75rem;padding:0 1.3rem;border:0;border-radius:11px;background:var(--plum);color:#fff;font-weight:600}
+.tonight{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);background:var(--lemon);color:var(--plum);border-radius:16px;overflow:hidden;margin-bottom:1.1rem}
+.tonight .pic{min-height:11rem;aspect-ratio:auto}
+.tonight>div{padding:1.1rem 1.4rem;align-self:center}
+.tonight .when{font-weight:600}
+.tonight h3{font:400 clamp(1.35rem,3vw,1.9rem)/1.12 var(--head);margin:.2rem 0 .4rem;overflow-wrap:anywhere}
+.tonight h3 a{color:inherit;text-decoration:none}.tonight h3 a:hover{text-decoration:underline}
+.tonight .link{min-height:2.75rem;color:var(--plum)}
+@media (max-width:560px){.tonight{grid-template-columns:1fr}.tonight .pic{min-height:9rem}}
+@media (max-width:640px){header form .switch,header form .listbtn{flex:1 1 calc(50% - .6rem);justify-content:center;white-space:nowrap}}
