@@ -12,13 +12,14 @@ Open any `.html` file in a browser and it runs.
 | `hiring.html` | "I'm hiring": experience, skills and education for employers |
 | `resume.html` | The full résumé. Prints to a clean two-page PDF |
 | `gallery.html` | Concepts, brand boards, ad creative and video |
-| `projects.html` | Personal projects, linking to the shop and the five apps below |
+| `projects.html` | Personal projects, linking to the shop and the six apps below |
 | `shop.html` | 3D print files, sold through Etsy. Each set says "Not on sale yet" until its listing is live; the comment beside it holds the button to swap in |
 | `site.css` | The styles for those six pages |
 | `lastferry/` | Last Ferry, a co-op survival game |
 | `recipes/` | Crisper, a vegetarian and vegan recipe finder |
 | `cards/` | Deal Me In, twelve card games and an open table for up to 12 people |
 | `wild-card/` | Wild Card, the rules to 87 card games. Copied from [codybutryn/Wild-Card](https://github.com/codybutryn/Wild-Card) |
+| `ember-oat/` | Ember & Oat, a 3D coffee shop to leave on in the background |
 | `rewild/` | ReWild, a native-plant yard planner. Copied from [codybutryn/rewild](https://github.com/codybutryn/rewild) |
 
 ## The design
@@ -54,6 +55,15 @@ reads it.
 
 To add a piece to the gallery, copy an `<article>` in `gallery.html` and change its
 image, title, line of text and `data-cat` (`web`, `branding`, `ads` or `video`).
+
+## Ember & Oat (`ember-oat/`)
+
+Plain modules with no build step; three.js loads from jsDelivr. Stations and songs are the
+`STATIONS` list in `js/audio.js` (file, title, artist, volume), and the Settle in scenes and
+camera views are in `js/settle.js`. Songs load whole rather than streaming, because the site's
+host doesn't answer range requests and Safari needs those to stream, so keep each one under
+about 6 MB. Every song is CC0 or CC BY 4.0; the credits at the bottom of the Radio panel
+are required for the CC BY ones, so update them when you change a song.
 
 ## Wild Card and ReWild (`wild-card/`, `rewild/`)
 
