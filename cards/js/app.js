@@ -94,6 +94,43 @@ function showRules(id, startable) {
 }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
+// ---------- your record, and a game for each day ----------
+// Kept in this browser only: games finished and won, and days in a row you won tonight's game.
+const REC = 'deal.book', BOOK = (() => { try { return Object.assign({ g: {}, streak: 0, best: 0, last: 0, won: 0 }, JSON.parse(store(localStorage, REC) || '{}')); } catch { return { g: {}, streak: 0, best: 0, last: 0, won: 0 }; } })();
+const DAILY = GAMES.filter(g => !g.free && g.id !== 'holdem'), dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const tonight = () => DAILY[(dayNo() * 7) % DAILY.length];
+const streak = () => BOOK.last >= dayNo() - 1 ? BOOK.streak : 0;
+const days = n => `${n} day${n === 1 ? '' : 's'}`;
+function record(v) {                        // called once, when a game you're seated in ends
+  const won = v.over.win.includes(v.seat), r = BOOK.g[v.id] ||= { p: 0, w: 0 }, today = dayNo();
+  r.p++;
+  A.note = '';
+  if (won) {
+    r.w++;
+    if (v.id === tonight().id && BOOK.last !== today) {
+      BOOK.streak = BOOK.last === today - 1 ? BOOK.streak + 1 : 1;
+      BOOK.last = today;
+      BOOK.best = Math.max(BOOK.best, BOOK.streak);
+      A.note = BOOK.streak > 1 ? `That was tonight’s game. ${days(BOOK.streak)} in a row.` : 'That was tonight’s game. Win tomorrow’s to start a streak.';
+    } else if (r.w === 1) A.note = `Your first win at ${gameById(v.id).name}.`;
+    else if (r.w % 5 === 0) A.note = `That’s ${r.w} wins at ${gameById(v.id).name}.`;
+  }
+  store(localStorage, REC, JSON.stringify(BOOK));
+}
+function playTonight() {                    // straight to the table, against the house
+  const g = tonight();
+  openTable(g.id);
+  for (let n = Math.max(g.min, Math.min(4, g.max)) - 1; n > 0; n--) send({ t: 'bot' });
+  send({ t: 'start' });
+}
+function tonightCard() {
+  const g = tonight(), done = BOOK.last === dayNo(), n = streak();
+  return h('section.tonight', null, h('div', null, h('h2', null, `Tonight’s game: ${g.name}`),
+    h('p', null, done ? `You won it${n > 1 ? `, ${days(n)} running` : ''}. A new one is dealt tomorrow.` : n ? `Win it to make it ${days(n + 1)} in a row.` : `${g.blurb} A different game every day.`)),
+    h('button.btn', { class: done ? '' : 'main', onclick: playTonight }, done ? 'Play it again' : 'Play the house'));
+}
+function recordLine(id) { const r = BOOK.g[id]; return r ? h('i', null, `Won ${r.w} of ${r.p}`) : null; }
+
 // ---------- getting in and out ----------
 function keepName() {
   const v = cleanName($('#name')?.value ?? A.name);
@@ -177,6 +214,7 @@ function got(m) {
   A.me = m.me;
   if (m.view?.clock) m.view.clock.end = performance.now() + m.view.clock.left;
   const fresh = !was || !m.view || was.id !== m.view.id;
+  if (m.view?.over && was && !was.over && was.id === m.view.id && m.view.seat >= 0) record(m.view); else if (!m.view?.over) A.note = '';
   if (fresh) A.sel.clear();
   try { draw(); } catch (e) { console.error(e); return; }
   const mine = v => v && v.seat >= 0 && v.turns.includes(v.seat);
@@ -230,8 +268,9 @@ function drawHome() {
         h('label.f', null, 'Your name', h('input', { type: 'text', id: 'name', maxlength: '14', placeholder: 'What should people call you?', autocomplete: 'nickname', value: A.name })),
         A.invited ? [join, start] : [start, join],
         h('section.open', null, h('h2', null, 'Open tables'), h('div', { id: 'tables' })))),
+    !A.invited && tonightCard(),
     h('section.menu', null, h('h2', null, 'What’s being dealt'),
-      h('ul', null, GAMES.map(g => h('li', null, h('button', { onclick: () => showRules(g.id, true) }, h('b', null, g.name), h('span', null, g.blurb)))))),
+      h('ul', null, GAMES.map(g => h('li', null, h('button', { onclick: () => showRules(g.id, true) }, h('b', null, g.name, recordLine(g.id)), h('span', null, g.blurb)))))),
     h('footer', null, 'Chips are for keeping score and can’t be bought or cashed in. Players’ browsers connect directly to each other, so people at your table may be able to see your IP address.')));
   drawTables();
 }
@@ -412,7 +451,7 @@ function sumUp(v) {
   const names = won.length > 2 ? `${won.slice(0, -1).join(', ')} and ${won.at(-1)}` : won.join(' and ');
   return h('div.sumup', { role: 'status' },
     h('h2', null, over ? `${names} ${won.length > 1 ? 'tie for the win' : 'wins'}` : say(s.title)),
-    over && h('p', null, say(s.title)), s.note && h('p', null, say(s.note)),
+    over && A.note && h('p.note', null, A.note), over && h('p', null, say(s.title)), s.note && h('p', null, say(s.note)),
     h('div.row', null, over
       ? host ? [h('button.btn.main', { 'data-f': 'again', onclick: () => send({ t: 'start' }) }, 'Play again'), h('button.btn', { 'data-f': 'other', onclick: () => send({ t: 'stop' }) }, 'Pick another game')] : h('p', null, 'Waiting for the host to start the next one')
       : host ? h('button.btn.main', { 'data-f': 'next', onclick: () => send({ t: 'skip' }) }, 'Next hand') : h('p', null, 'Next hand is coming up')),
