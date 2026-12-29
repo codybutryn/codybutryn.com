@@ -10,3 +10,6 @@ _headers text eol=lf
 *.jpeg binary
 *.png binary
 *.pdf binary
+
+# Shell script: CRLF would break it on a Windows checkout
+.claude/skills/impeccable/scripts/impeccable text eol=lf
