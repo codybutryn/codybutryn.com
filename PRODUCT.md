@@ -45,7 +45,7 @@ Confirmed (user: "mostly true — will flag corrections after seeing rebuilt cop
 - SydeTasker (2017–2020): Sydework→SydeTasker rebrand; dual-sided loyalty program; +50% job posters in 6 weeks.
 - Freelance (2012–present): butrynbuilders.com, cz-plumbing.com, ipphone-warehouse.com (WordPress/WooCommerce).
 - All five client sites are live and linkable: miltowneats.com, sydetasker.com, butrynbuilders.com, cz-plumbing.com, ipphone-warehouse.com.
-- Screenshots in `assets/` (6 jpgs). Contact: hello@codybutryn.com · (262) 893-9776 · Milwaukee, WI · /in/codybutryn.
+- Screenshots in `assets/` (6 jpgs). Contact: butrcody@gmail.com · (262) 893-9776 · Milwaukee, WI · /in/codybutryn.
 - Absent (do not fabricate): client testimonials, logos wall, pricing, additional case-study metrics beyond the above.
 
 ## Product Principles
