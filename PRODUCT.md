@@ -10,7 +10,7 @@ web
 
 Primary: local and small-business owners in southeast Wisconsin (builders, plumbers, trade services, restaurants/food, small B2B ecommerce) deciding whether to hire Cody to design, build, or grow their website. They are evaluating on trust and proof of results, usually on a phone, often referred.
 
-Secondary: employers and recruiters evaluating Cody for marketing/web roles. Served by the résumé page as a supporting credential — the site does not favor this audience.
+Secondary: employers and recruiters evaluating Cody for marketing/web roles. Served by `hiring.html` and the résumé, one tap away on every page.
 
 ## Product Purpose
 
@@ -45,7 +45,7 @@ Confirmed (user: "mostly true — will flag corrections after seeing rebuilt cop
 - SydeTasker (2017–2020): Sydework→SydeTasker rebrand; dual-sided loyalty program; +50% job posters in 6 weeks.
 - Freelance (2012–present): butrynbuilders.com, cz-plumbing.com, ipphone-warehouse.com (WordPress/WooCommerce).
 - All five client sites are live and linkable: miltowneats.com, sydetasker.com, butrynbuilders.com, cz-plumbing.com, ipphone-warehouse.com.
-- Screenshots in `assets/` (6 jpgs). Contact: hello@codybutryn.com · (262) 893-9776 · Milwaukee, WI · /in/codybutryn.
+- Screenshots in `assets/` (6 jpgs). Contact: butrcody@gmail.com · (262) 893-9776 · Milwaukee, WI · /in/codybutryn.
 - Absent (do not fabricate): client testimonials, logos wall, pricing, additional case-study metrics beyond the above.
 
 ## Product Principles
@@ -54,4 +54,4 @@ Confirmed (user: "mostly true — will flag corrections after seeing rebuilt cop
 2. The site is the portfolio: shipped code quality, speed, and accessibility are themselves the demo.
 3. Serve the phone-holding trade owner first: tappable contact, fast load, instant clarity about what Cody does.
 4. Honest evidence only: no invented testimonials, metrics, or filler work samples.
-5. Freelance conversion first; résumé is a supporting credential, not a co-equal goal.
+5. Two doors: clients land on the home page first, and employers have their own page.

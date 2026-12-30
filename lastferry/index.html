@@ -21,6 +21,7 @@ button{font:700 20px var(--cond);color:var(--foam);background:#113139;border:1px
 input:focus-visible,select:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .code{font:800 72px/1.1 var(--cond)!important;letter-spacing:.16em;color:var(--glow)!important;margin-bottom:10px}input.code{width:290px;padding:6px 14px!important}#j-err{color:var(--flare);min-height:1.5em}
 #crew{list-style:none;padding:0;margin:4px 0 16px;max-width:420px}#crew li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #1d4148;font-weight:600}#crew i{width:14px;height:14px;border-radius:50%;border:1px solid #3b6067}#crew .empty{color:#6f8885;font-weight:400}
+.screen .orders{color:var(--lamp);font-weight:600}.orders:empty{display:none}.stamps{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px}.stamps li{border:1px dashed #2b5259;border-radius:4px;padding:8px 12px;display:flex;flex-direction:column;color:var(--dim);font-size:15px}.stamps b{font:700 20px var(--cond)}.stamps .got{border:1px solid var(--lamp);color:var(--foam)}.stamps .got b{color:var(--lamp)}
 .set{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:450px;padding:7px 0;border-bottom:1px solid #16343a}.set input[type=range]{width:190px;accent-color:var(--lamp)}.set input[type=checkbox]{width:22px;height:22px;accent-color:var(--lamp)}
 #pad-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#5a6d6b;margin-right:10px}#pad-dot.on{background:var(--glow)}.pair,.how{padding-left:20px;max-width:50ch;margin-bottom:16px;color:#c4d2cc}.pair li,.how li{margin-bottom:6px}.how b,.pair b{color:var(--foam)}
 #binds{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:470px}.bind{display:flex;justify-content:space-between;gap:10px;font:500 15px var(--body);padding:7px 11px}.bind b{color:var(--lamp)}.bind:hover b,.bind:focus b{color:inherit}.bind.wait b{color:var(--glow)}
@@ -71,6 +72,7 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums}th{font:500 14p
   <h1>Last Ferry</h1>
   <p class="lede">The 23:40 is late, the harbour is full of the dead, and they are coming up the slipway. Hold the terminal. Get the power on. Light the beacon.</p>
   <p class="touch">You need a laptop or desktop to play: keyboard and mouse, or a controller.</p>
+  <p class="orders" id="orders"></p>
   <label class="field">Your name <input id="name" maxlength="14" placeholder="Deckhand" autocomplete="off" spellcheck="false"></label>
   <nav class="board">
     <button id="b-solo" class="first"><span>Play solo</span><em>Now boarding</em></button>
@@ -79,6 +81,7 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums}th{font:500 14p
     <button id="b-pad"><span>Controller</span><em id="m-pad">Not connected</em></button>
     <button id="b-set"><span>Settings</span><em>Sound, aim, graphics</em></button>
     <button id="b-how"><span>How to play</span><em>Two-minute read</em></button>
+    <button id="b-log"><span>Logbook</span><em id="m-log">Empty so far</em></button>
   </nav>
 </section>
 <section class="screen" id="scr-join">
@@ -119,9 +122,15 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums}th{font:500 14p
   <table class="keys"><tr><th></th><th>Keyboard</th><th>Controller</th></tr><tr><td>Move, look</td><td>WASD, mouse</td><td>Left stick, right stick</td></tr><tr><td>Fire, aim</td><td>Left click, right click</td><td>Right trigger, left trigger</td></tr><tr><td>Use</td><td>F</td><td>Hold X or Square</td></tr><tr><td>Reload</td><td>R</td><td>Tap X or Square</td></tr><tr><td>Switch weapon</td><td>Q or wheel</td><td>Y or Triangle</td></tr><tr><td>Boat hook</td><td>V</td><td>B, Circle or right stick click</td></tr><tr><td>Depth charge</td><td>G</td><td>RB or R1</td></tr><tr><td>Sprint, jump</td><td>Shift, Space</td><td>Left stick click, A or Cross</td></tr><tr><td>Flashlight, crew list</td><td>T, Tab</td><td>D-pad up, View or Create</td></tr></table>
   <div class="row"><button class="back main first">Done</button></div>
 </section>
+<section class="screen" id="scr-log">
+  <h2>Logbook</h2><p id="log-sum"></p>
+  <ul class="stamps" id="log-stamps"></ul>
+  <div class="row"><button class="back main first">Done</button></div>
+</section>
 <section class="screen" id="scr-over">
   <h2 id="r-title"></h2><p id="r-sub"></p>
   <table><thead><tr><th>Crew</th><th>Kills</th><th>Headshots</th><th>Revives</th><th>Downs</th><th>Scrip</th></tr></thead><tbody id="r-body"></tbody></table>
+  <p class="orders" id="r-log"></p>
   <p id="r-wait">Waiting for the host to start another shift.</p>
   <div class="row"><button id="b-again" class="main first">Play again</button><button id="b-menu">Main menu</button></div>
 </section>
@@ -1578,11 +1587,32 @@ const MENU_Z = [0, 1, 2, 3, 4, 5].map(k => ({ x: 24.5 + k * 2.5 + (k % 2), zz: 2
 
 // ---------- menus and heads-up display ----------
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+// ---------- the logbook: records, stamps and one order a day, kept in this browser ----------
+const LOG = {
+  d: Object.assign({ shifts: 0, tide: 0, kills: 0, heads: 0, revives: 0, ferries: 0, got: [], day: 0, streak: 0, best: 0 }, (() => { try { return JSON.parse(localStorage.getItem('lastferry-log') || '{}'); } catch { return {}; } })()),
+  STAMPS: [['first', 'First shift', 'Finish a shift', l => l.shifts >= 1], ['t5', 'High water', 'Reach tide 5', l => l.tide >= 5], ['t10', 'Storm watch', 'Reach tide 10', l => l.tide >= 10], ['t15', 'Hundred-year flood', 'Reach tide 15', l => l.tide >= 15], ['k100', 'Pest control', '100 kills in all', l => l.kills >= 100], ['k1000', 'Harbour master', '1,000 kills in all', l => l.kills >= 1000], ['h100', 'Steady hands', '100 headshots in all', l => l.heads >= 100], ['r10', 'Good company', 'Help friends up 10 times', l => l.revives >= 10], ['ferry', 'All aboard', 'Make the last ferry', l => l.ferries >= 1], ['clean', 'Not a scratch', 'Reach tide 5 without going down', (l, s) => s && s.tide >= 5 && !s.downs], ['week', 'Regular crew', 'Fill the day’s orders 7 days running', l => l.best >= 7]],
+  ORDERS: [['Send 40 back to the sea', s => s.kills >= 40], ['Reach tide 4', s => s.tide >= 4], ['Land 15 headshots', s => s.heads >= 15], ['Reach tide 3 without going down', s => s.tide >= 3 && !s.downs], ['Send 60 back to the sea', s => s.kills >= 60], ['Reach tide 5', s => s.tide >= 5], ['Land 25 headshots', s => s.heads >= 25]],
+  now: () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5),
+  order() { return this.ORDERS[this.now() * 3 % this.ORDERS.length]; },
+  run() { return this.d.day >= this.now() - 1 ? this.d.streak : 0; },
+  shift(e) {
+    const L = e.stats || [], me = G.mine?.(), s = L.find(p => me && p.ci === me.c) || (L.length === 1 && L[0]), out = $('#r-log'), l = this.d; out.textContent = ''; if (!s) return;
+    const r = { kills: s.kills, heads: s.heads, downs: s.downs, tide: e.tide || G.view?.td || 0 }, old = l.tide, say = [];
+    l.shifts++; l.kills += s.kills; l.heads += s.heads; l.revives += s.revives; l.tide = Math.max(l.tide, r.tide); if (e.e === 'win') l.ferries++;
+    if (old && r.tide > old) say.push(`New record: tide ${r.tide}.`);
+    if (l.day !== this.now() && this.order()[1](r)) { l.streak = l.day === this.now() - 1 ? l.streak + 1 : 1; l.day = this.now(); l.best = Math.max(l.best, l.streak); say.push(l.streak > 1 ? `Today’s orders filled, ${l.streak} days running.` : 'Today’s orders filled.'); }
+    for (const [k, name, , ok] of this.STAMPS) if (!l.got.includes(k) && ok(l, r)) { l.got.push(k); say.push(`Stamp earned: ${name}.`); }
+    try { localStorage.setItem('lastferry-log', JSON.stringify(l)); } catch {}
+    out.textContent = say.join(' ') || `Your best is tide ${l.tide}.`;
+  },
+  menu() { const l = this.d, n = this.run(), done = l.day === this.now(); $('#orders').textContent = done ? `Today’s orders are filled${n > 1 ? `, ${n} days running` : ''}. New ones tomorrow.` : `Today’s orders: ${this.order()[0].toLowerCase()}.${n ? ` Keeps a ${n}-day run going.` : ''}`; $('#m-log').textContent = l.shifts ? `Best: tide ${l.tide}` : 'Empty so far'; },
+  draw() { const l = this.d, n = x => x.toLocaleString('en-US'), many = (x, a) => `${n(x)} ${a}${x === 1 ? '' : 's'}`; $('#log-sum').textContent = l.shifts ? `${many(l.shifts, 'shift')}, best tide ${l.tide}. ${n(l.kills)} sent back to the sea, ${many(l.heads, 'headshot')}, ${many(l.revives, 'friend')} helped up.` : 'Finish a shift and it gets written down here.'; const u = $('#log-stamps'); u.textContent = ''; for (const [k, name, how] of this.STAMPS) { const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = name; s.textContent = l.got.includes(k) ? 'Earned' : how; if (l.got.includes(k)) li.className = 'got'; li.append(b, s); u.append(li); } },
+};
 const UI = {
   cur: 'menu', lobby: [],
   init() {
     const on = (s, f) => $(s).addEventListener('click', () => { SND.start(); SND.play('tick'); f(); });
-    on('#b-solo', () => startSolo()); on('#b-host', () => startHost()); on('#b-join', () => { this.show('join'); $('#code').focus(); }); on('#b-pad', () => { this.back = 'menu'; this.show('pad'); }); on('#b-set', () => { this.back = 'menu'; this.show('set'); }); on('#b-how', () => { this.back = 'menu'; this.show('how'); });
+    on('#b-solo', () => startSolo()); on('#b-host', () => startHost()); on('#b-join', () => { this.show('join'); $('#code').focus(); }); on('#b-pad', () => { this.back = 'menu'; this.show('pad'); }); on('#b-set', () => { this.back = 'menu'; this.show('set'); }); on('#b-how', () => { this.back = 'menu'; this.show('how'); }); on('#b-log', () => { this.back = 'menu'; LOG.draw(); this.show('log'); });
     on('#b-go', () => joinCrew($('#code').value)); $('#code').addEventListener('keydown', e => { if (e.key === 'Enter') joinCrew($('#code').value); }); $('#code').addEventListener('input', e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4));
     on('#b-start', () => hostStart()); on('#b-leave', () => leave()); on('#b-copy', async () => { const u = location.href.split('#')[0] + '#' + G.host.code; try { await navigator.clipboard.writeText(u); this.toast('Invite link copied'); } catch { this.toast(u); } });
     on('#b-resume', () => this.pause(false)); on('#b-pset', () => { this.back = 'pause'; this.show('set'); }); on('#b-ppad', () => { this.back = 'pause'; this.show('pad'); }); on('#b-quit', () => leave()); on('#b-again', () => G.sim ? hostStart() : null); on('#b-menu', () => leave()); $$('.back').forEach(b => b.addEventListener('click', () => { SND.play('tick'); INP.capture = null; this.show(this.back || 'menu'); this.back = null; }));
@@ -1602,7 +1632,7 @@ const UI = {
   hurtFrom(a) { const e = document.createElement('div'); e.className = 'hf'; e.a = a; $('#hurts').append(e); setTimeout(() => e.remove(), 1100); },
   padInfo() { const g = INP.pad; $('#pad-name').textContent = g ? INP.padName(g) + ' is connected' : 'No controller found yet'; $('#pad-hint').textContent = g ? (g.mapping === 'standard' ? 'Ready to play. Select an action to change its button.' : 'Your browser does not recognise this layout. Chrome or Edge usually fixes that; otherwise set each button below.') : 'Pair it with your laptop, then press any button on it while this page is open.'; $('#pad-dot').classList.toggle('on', !!g); $$('.bind').forEach(b => { b.classList.remove('wait'); b.lastChild.textContent = INP.glyph(b.dataset.a); }); $('#m-pad').textContent = g ? INP.padName(g) : 'Not connected'; },
   crewList(L, host) { const u = $('#crew'); u.textContent = ''; for (let k = 0; k < 4; k++) { const p = L[k], li = document.createElement('li'), d = document.createElement('i'), s = document.createElement('span'); if (p) { d.style.background = CREW[p.c].hex; s.textContent = p.n + (p.id === 1 ? ' (host)' : ''); } else { li.className = 'empty'; s.textContent = 'Open spot'; } li.append(d, s); u.append(li); } $('#b-start').hidden = !host; $('#b-copy').hidden = !host; $('#l-wait').textContent = host ? (L.length > 1 ? 'Everyone here? Start when you are ready.' : 'Share the code or link. You can also start now and let friends join later.') : 'Waiting for the host to start.'; },
-  results(e) { const win = e.e === 'win'; $('#r-title').textContent = win ? 'You made the last ferry' : 'Lost to the tide'; $('#r-sub').textContent = win ? 'The terminal shrinks into the fog behind you.' : `You held the terminal until tide ${e.tide}.`; const b = $('#r-body'); b.textContent = ''; for (const s of e.stats || G.stats.stats) { const r = document.createElement('tr'); for (const v of [s.name, s.kills, s.heads, s.revives, s.downs, s.scrip]) { const d = document.createElement('td'); d.textContent = v; r.append(d); } r.firstChild.style.color = CREW[s.ci].hex; b.append(r); } $('#b-again').hidden = !G.sim; $('#r-wait').hidden = !!G.sim; this.show('over'); },
+  results(e) { const win = e.e === 'win'; LOG.shift(e); $('#r-title').textContent = win ? 'You made the last ferry' : 'Lost to the tide'; $('#r-sub').textContent = win ? 'The terminal shrinks into the fog behind you.' : `You held the terminal until tide ${e.tide}.`; const b = $('#r-body'); b.textContent = ''; for (const s of e.stats || G.stats.stats) { const r = document.createElement('tr'); for (const v of [s.name, s.kills, s.heads, s.revives, s.downs, s.scrip]) { const d = document.createElement('td'); d.textContent = v; r.append(d); } r.firstChild.style.color = CREW[s.ci].hex; b.append(r); } $('#b-again').hidden = !G.sim; $('#r-wait').hidden = !!G.sim; this.show('over'); },
   hud(i, dt) {
     $('#hud').classList.toggle('on', G.playing && this.cur !== 'over'); if (!G.playing || !G.view) return; const v = G.view, P = G.mine(); if (!P) return; const S = (e, t) => { t = String(t); if (e._t !== t) { e._t = t; e.textContent = t; } }, E = this.E ||= Object.fromEntries(['tide', 'tidesub', 'fill', 'mag', 'res', 'gname', 'chg', 'prompt', 'ptext', 'pcost', 'pbar', 'hp', 'xh', 'room', 'timer', 'pows', 'downed', 'score', 'click', 'money'].map(k => [k, $('#' + k)]));
     S(E.tide, v.td || 0); S(E.tidesub, v.bc >= 0 ? 'Ferry inbound' : v.dk ? 'Board now' : v.ph === 'break' ? (v.td ? 'Slack water' : 'Rising soon') : v.left + ' in the water'); if (v.ph === 'tide' && v.left > (this.top || 0)) this.top = v.left; if (v.ph === 'break') this.top = 0; const lvl = v.ph === 'break' ? .06 : clamp(v.left / (this.top || 1), .06, 1); this.lvl = damp(this.lvl || 0, lvl, 3, dt); E.fill.style.transform = `scaleY(${this.lvl.toFixed(3)})`;
@@ -1631,11 +1661,11 @@ async function joinCrew(code) {
   code = String(code || '').toUpperCase().trim(); const er = $('#j-err'); er.textContent = ''; if (code.length !== 4) { er.textContent = 'Room codes are 4 letters.'; return; } resetSession(); const b = $('#b-go'); b.disabled = true; b.textContent = 'Connecting'; const n = new GuestNet();
   try { G.guest = n; const w = await n.open(code, myName(), { msg(m) { if (G.guest !== n) return; if (m.t === 's') { if (G.playing || G.stats) onSnap(m); } else if (m.t === 'e' && Array.isArray(m.ev)) { if (G.playing) m.ev.forEach(onEvent); } else if (m.t === 'start') { G.stats = null; beginPlay(); } else if (m.t === 'lobby') UI.crewList(m.L, false); }, lost() { if (G.guest !== n) return; leave(); UI.toast('The host left, so the game ended'); } }); G.pid = w.pid; $('#l-code').textContent = code; if (w.go) beginPlay(); else UI.show('lobby'); } catch (e) { er.textContent = e.message; n.close(); G.guest = null; } b.disabled = false; b.textContent = 'Join';
 }
-function leave() { resetSession(); document.exitPointerLock?.(); UI.show('menu'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
+function leave() { resetSession(); document.exitPointerLock?.(); LOG.menu(); UI.show('menu'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
 
 (async function boot() {
   try { initGraphics($('#cv')); } catch (e) { console.error(e); $('#load').textContent = 'This game needs WebGL 2. Turn on hardware acceleration in your browser settings, or try Chrome, Edge, Firefox or Safari.'; return; }
-  INP.init($('#cv')); UI.init(); SND.setVol(SET.vol, SET.mus); steadyClock(25, hostTick); $('#load').remove(); UI.show('menu'); requestAnimationFrame(frame); const h = location.hash.slice(1).toUpperCase(); if (/^[A-Z]{4}$/.test(h)) { UI.show('join'); $('#code').value = h; }
+  INP.init($('#cv')); UI.init(); SND.setVol(SET.vol, SET.mus); steadyClock(25, hostTick); $('#load').remove(); LOG.menu(); UI.show('menu'); requestAnimationFrame(frame); const h = location.hash.slice(1).toUpperCase(); if (/^[A-Z]{4}$/.test(h)) { UI.show('join'); $('#code').value = h; }
   if (/[?&]debug/.test(location.search)) Object.assign(window, { G, UI, INP, SET, USES, WINDOWS, SND, LIT, LEVEL, getR: () => R, getCam: () => cam, fx });
 })();
 

@@ -8,26 +8,27 @@ Open any `.html` file in a browser and it runs.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The estimate — positioning, scope of work, five completed work orders, contact |
-| `gallery.html` | The flat file — concepts, brand boards, ad creative, video |
-| `resume.html` | The résumé — prints straight to PDF via the browser |
-| `projects.html` | Extras: personal projects, linked from the Extras tab |
+| `index.html` | "I need a website": the offer, results, five projects, process, contact |
+| `hiring.html` | "I'm hiring": experience, skills and education for employers |
+| `resume.html` | The full résumé. Prints to a clean two-page PDF |
+| `gallery.html` | Concepts, brand boards, ad creative and video |
+| `projects.html` | Personal projects, linking to the shop and the eight apps below |
+| `shop.html` | 3D print files, sold through Etsy. Each set says "Not on sale yet" until its listing is live; the comment beside it holds the button to swap in |
+| `site.css` | The styles for those six pages |
 | `lastferry/` | Last Ferry, a co-op survival game |
 | `recipes/` | Crisper, a vegetarian and vegan recipe finder |
 | `cards/` | Deal Me In, twelve card games and an open table for up to 12 people |
+| `wild-card/` | Wild Card, the rules to 87 card games. Copied from [codybutryn/Wild-Card](https://github.com/codybutryn/Wild-Card) |
+| `ember-oat/` | Ember & Oat, a 3D coffee shop to leave on in the background |
+| `supper-club/` | Supper Club, five party games shown on a TV and played from phones |
+| `spore-print/` | Spore Print, a mushroom designer that makes 3D print files |
+| `rewild/` | ReWild, a native-plant yard planner. Copied from [codybutryn/rewild](https://github.com/codybutryn/rewild) |
 
 ## The design
 
-The site is built as a contractor's carbonless estimate form: printed carbon-blue
-rules and caps labels, typed Courier fill-ins, one red stamp ink carrying every
-state. Proof arrives as line items and stamped totals rather than as a case-study
-scroll — the argument being that the audience already signs this piece of paper.
-
-The full system — tokens, type ramp, elevation rules, component grammar — is
-recorded in [DESIGN.md](DESIGN.md), derived from the shipped code rather than from
-intentions. Product truth lives in [PRODUCT.md](PRODUCT.md).
-
-Both were produced with [Impeccable](https://github.com/pbakaus/impeccable).
+"Two doors": a rail on the left stays the same on every page and asks why the
+visitor came. The page beside it answers. Details are in [DESIGN.md](DESIGN.md);
+audience and facts are in [PRODUCT.md](PRODUCT.md).
 
 ## Running it locally
 
@@ -40,18 +41,63 @@ npx http-server -p 8317 -c-1
 
 ## Deployment
 
-Deployed on Cloudflare Pages, built from this repository's default branch.
-There is no build command and no output directory — Pages serves the repo root
-as-is. `_headers` sets security headers and asset caching.
+Served by Cloudflare as static files from the repo root, with no build command.
+`_headers` sets security headers and image caching. `.assetsignore` lists files that
+stay in the repo but are not served on the website.
 
 ## Editing
 
-Each page carries its own `<style>` block; there is no shared stylesheet, so a
-token change must be applied to all three files in the same edit. `DESIGN.md`
-documents this as a known maintenance constraint.
+Colors, type and layout live in `site.css`. The rail and footer are repeated in each
+page, so a change to either goes in all five files.
 
-To add a piece to the gallery, copy a `.gcard` block in `gallery.html` and set its
-image `src`, title, tag, and `data-cat` (`web` | `branding` | `ads` | `video`).
+Images in `assets/` are cached for a year, so give a changed image a new file name.
+
+Keep `resume.html` at the same address with its text inside `<main>`. Another tool
+reads it.
+
+To add a piece to the gallery, copy an `<article>` in `gallery.html` and change its
+image, title, line of text and `data-cat` (`web`, `branding`, `ads` or `video`).
+
+## Things that change daily
+
+Supper Club, Crisper, Deal Me In, Spore Print and Last Ferry each have one new thing a day,
+worked out from the date, so there is nothing to update. Saved recipes, streaks, stamps and
+records live in the visitor's own browser (`localStorage`) and are never sent anywhere.
+
+## Ember & Oat (`ember-oat/`)
+
+Plain modules with no build step; three.js loads from jsDelivr. Stations and songs are the
+`STATIONS` list in `js/audio.js` (file, title, artist, volume), and the Settle in scenes and
+camera views are in `js/settle.js`. Songs load whole rather than streaming, because the site's
+host doesn't answer range requests and Safari needs those to stream, so keep each one under
+about 6 MB. Every song is CC0 or CC BY 4.0; the credits at the bottom of the Radio panel
+are required for the CC BY ones, so update them when you change a song.
+
+## Supper Club (`supper-club/`)
+
+One page plays both parts: the TV that hosts and the phones that join. They connect straight
+to each other with PeerJS (shared with Deal Me In, in `cards/vendor/`), so there is no server
+to run. Prompts are in `js/prompts.js`, Fish Story facts in `js/facts.js`, trivia in
+`js/trivia.js`: add a line to add a question. Games are in `js/games.js`.
+
+## Spore Print (`spore-print/`)
+
+Designs become solids in `js/shape.js` using manifold-3d, and `js/files.js` writes STL and 3MF;
+both run in the browser. three.js and manifold-3d load from jsDelivr. Sizes and limits are
+`RANGES` in `js/shape.js`, set so every piece fits a 180 × 180 mm bed. To stop offering free
+files, set `FREE_FILES` to `false` at the top of `js/main.js`; designing and sharing still work.
+
+## Wild Card and ReWild (`wild-card/`, `rewild/`)
+
+These are copies, so they don't update by themselves. To refresh one, copy over it from
+its own repository:
+
+- Wild Card: `index.html`, `sw.js`, `manifest.webmanifest` and `icons/`
+- ReWild: `index.html` and `assets/`
+
+After updating Wild Card, raise the number in `CACHE` in `wild-card/sw.js`. When it does,
+it clears every offline cache on codybutryn.com, not only its own. No other app here uses
+one today; if one ever does, limit that step to names starting with `deck-rules-`.
 
 ## Deal Me In (`cards/`)
 

@@ -1,236 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- impeccable-disable cream-palette: the desk ground of the estimate-packet world, chosen at the direction round -->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D Print Files — Cody Butryn</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D print files by Cody Butryn</title>
 <meta name="description" content="3D print files from Cody Butryn: mushroom plant buddies, tabletop ruins and a mushroom-house dice tower. Download the files and print them yourself.">
-<link rel="canonical" href="https://codybutryn.com/shop.html">
+<link rel="canonical" href="https://codybutryn.com/shop">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://codybutryn.com/shop.html">
-<meta property="og:title" content="3D Print Files — Cody Butryn">
-<meta property="og:description" content="Mushroom plant buddies, tabletop ruins and a mushroom-house dice tower to print yourself.">
+<meta property="og:url" content="https://codybutryn.com/shop">
+<meta property="og:title" content="3D print files by Cody Butryn">
+<meta property="og:description" content="3D print files from Cody Butryn: mushroom plant buddies, tabletop ruins and a mushroom-house dice tower. Download the files and print them yourself.">
 <meta property="og:image" content="https://codybutryn.com/assets/print-plant-buddies.jpg">
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="%23FBFAF5"/><rect x="2" y="2" width="28" height="28" rx="2" fill="none" stroke="%231E3A5F" stroke-width="2"/><text x="16" y="21.5" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="%23A63325">CB</text></svg>'>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c4a5b">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230c4a5b"/><text x="16" y="21.5" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">CB</text></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --desk:#E9E4D8;--paper:#FBFAF5;--paper-dim:#F4F1E7;--canary:#F6E9C0;
-    --carbon:#1E3A5F;--carbon-soft:#42597A;--rule:#C9D0DC;--rule-strong:#8FA0B8;
-    --ink:#23201B;--stamp:#A63325;
-    --print:'Libre Franklin',Arial,sans-serif;--type:'Courier Prime','Courier New',monospace;
-    --ease-out:cubic-bezier(0.23,1,0.32,1);
-    --r-tab:6px; --r-badge:3px; --r-scroll:7px;
-    --pink:#F5DCD6;
-    --overlay:rgba(30,40,55,0.93);
-  }
-  body{
-    background:var(--desk);
-    background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.45 0 0 0 0.05 0"/></filter><rect width="240" height="240" filter="url(%23g)"/></svg>');
-    color:var(--ink);font-family:var(--print);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;
-  }
-  ::selection{background:var(--canary);color:var(--ink)}
-  :focus-visible{outline:2px solid var(--carbon);outline-offset:2px}
-  a{color:inherit}
-  .num{font-variant-numeric:tabular-nums}
-
-  /* folder-tab nav (shared) */
-  .tabs{position:sticky;top:0;z-index:20;background:var(--desk);padding:0.9rem 1rem 0;box-shadow:0 1px 0 rgba(35,32,27,0.08)}
-  .tabs-in{max-width:1060px;margin:0 auto;display:flex;align-items:flex-end;gap:6px}
-  .tab{font-family:var(--print);font-weight:700;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--carbon);background:var(--paper-dim);border:1px solid var(--rule-strong);border-bottom:none;border-radius:var(--r-tab) var(--r-tab) 0 0;padding:0.62rem 1.15rem 0.7rem;text-decoration:none;position:relative;top:1px;transition:background-color 150ms var(--ease-out),transform 120ms var(--ease-out)}
-  .tab:active{transform:scale(0.97)}
-  .tab[aria-current="page"]{background:var(--paper);padding-bottom:0.85rem}
-  .tab-act{margin-left:auto;background:var(--carbon);color:var(--paper);border-color:var(--carbon)}
-  @media (hover:hover) and (pointer:fine){
-    .tab:hover{background:var(--paper)}
-    .tab-act:hover{background:#16304F}
-  }
-  @media (max-width:640px){
-    .tabs{padding-left:0;padding-right:0}
-    .tabs-in{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 1rem}
-    .tabs-in::-webkit-scrollbar{display:none}
-    .tab{padding:0.55rem 0.7rem 0.62rem;font-size:0.7rem;letter-spacing:0.05em;white-space:nowrap;flex:none}
-  }
-
-  .sheet{max-width:1060px;margin:0 auto 3.5rem;background:var(--paper);border:1.5px solid var(--rule-strong);box-shadow:0 2px 5px rgba(35,32,27,0.12),0 10px 22px rgba(35,32,27,0.14)}
-
-  /* ── THE SET: carbonless copies beneath the top sheet ── */
-  .sheet{position:relative}
-  .sheet::before,.sheet::after{
-    content:'';position:absolute;z-index:-1;border:1px solid var(--rule-strong);
-    border-radius:0;pointer-events:none;
-  }
-  /* canary — the customer's copy */
-  .sheet::before{inset:5px -5px -5px 5px;background:var(--canary)}
-  /* pink — the file copy, deepest in the stack */
-  .sheet::after{inset:10px -10px -10px 10px;background:var(--pink)}
-  @media (max-width:640px){
-    /* narrow screens: the copies peek downward only, so the set never
-       pushes past the viewport edge */
-    .sheet::before{inset:0 0 -4px 0}
-    .sheet::after{inset:0 0 -8px 0}
-  }
-
-  /* staple through the corner of the set */
-  .staple{position:absolute;top:14px;left:14px;width:26px;height:26px;color:var(--rule-strong);z-index:3;pointer-events:none}
-  @media (max-width:640px){.staple{top:9px;left:9px;width:19px;height:19px}}
-
-  /* carbon misregistration — the second impression, a hair off the first */
-  h1{text-shadow:1.5px 1.4px 0 rgba(30,58,95,0.15)}
-
-  .sheet-pad{padding:0 clamp(1.1rem,4vw,3rem)}
-
-  header.filehead{padding-top:clamp(1.6rem,4vw,2.4rem);padding-bottom:1.3rem;border-bottom:3px double var(--carbon)}
-  .fh-label{font-family:var(--type);font-size:0.8rem;color:var(--carbon-soft)}
-  h1{font-weight:900;font-size:clamp(1.6rem,4.6vw,2.6rem);letter-spacing:0.01em;line-height:1.05;color:var(--carbon);text-transform:uppercase;margin:0.4rem 0 0.7rem}
-  .fh-note{font-family:var(--type);font-size:0.88rem;line-height:1.7;color:#3E3A32;max-width:64ch}
-
-  /* one project per sheet */
-  .proj{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(1.3rem,3vw,2.2rem);align-items:start;padding:2rem 0 2.6rem}
-  .proj+.proj{border-top:1px solid var(--rule)}
-  .proj>*{min-width:0}
-  @media (max-width:860px){.proj{grid-template-columns:1fr}}
-  .proj-shot{display:block;border:1px solid var(--rule-strong);box-shadow:0 2px 5px rgba(35,32,27,0.14),0 10px 22px rgba(35,32,27,0.10)}
-  .proj-shot img{display:block;width:100%;height:auto}
-  .proj h2{font-weight:900;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.1;text-transform:uppercase;color:var(--carbon);margin-bottom:0.7rem}
-  .proj p{font-size:0.96rem;line-height:1.65;color:#3E3A32;margin-bottom:1rem}
-  .proj .facts{border-top:1.5px solid var(--carbon);margin-bottom:1.3rem}
-  .proj .facts div{display:flex;gap:1rem;padding:0.5rem 0;border-bottom:1px solid var(--rule)}
-  .proj .facts dt{flex:0 0 5.6rem;font-weight:700;font-size:0.82rem;color:var(--carbon)}
-  .proj .facts dd{font-family:var(--type);font-size:0.86rem;line-height:1.5}
-  .proj .btn{background:var(--carbon);color:var(--paper);border-color:var(--carbon)}
-  @media (hover:hover) and (pointer:fine){.proj .btn:hover{background:#16304F}}
-
-  /* price: a typed total in a printed box */
-  .price{display:flex;align-items:stretch;border:1.5px solid var(--carbon);background:var(--paper-dim);margin-bottom:1.3rem}
-  .price dt{display:flex;align-items:center;background:var(--carbon);color:var(--paper);font-weight:700;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.3rem 0.8rem}
-  .price dd{font-family:var(--type);font-weight:700;font-size:1.5rem;line-height:1.2;padding:0.55rem 0.8rem 0.4rem}
-  .stamp{display:inline-block;font-weight:800;font-size:0.78rem;text-transform:uppercase;color:var(--stamp);border:3px solid var(--stamp);border-radius:5px;padding:0.32em 0.6em;letter-spacing:0.12em;transform:rotate(-6deg);margin:0.4rem 0 0.4rem 0.3rem}
-
-  /* what every order includes */
-  .terms{border-top:3px double var(--carbon);padding:1.1rem 0 2.4rem}
-  .terms h2{font-weight:800;font-size:clamp(1.05rem,2.6vw,1.45rem);letter-spacing:0.09em;line-height:1.2;text-transform:uppercase;color:var(--carbon);padding-bottom:0.8rem;border-bottom:1px solid var(--rule-strong)}
-  .terms dl div{display:grid;grid-template-columns:12rem 1fr;gap:0.3rem 1.4rem;padding:0.85rem 0;border-bottom:1px solid var(--rule)}
-  .terms dt{font-weight:700;font-size:0.9rem;color:var(--carbon)}
-  .terms dd{font-family:var(--type);font-size:0.92rem;line-height:1.65;max-width:62ch}
-  @media (max-width:640px){.terms dl div{grid-template-columns:1fr}}
-
-  /* closing strip */
-  .accept{background:var(--carbon);color:var(--paper);margin:0 calc(clamp(1.1rem,4vw,3rem) * -1);padding:2.1rem clamp(1.8rem,5vw,3.6rem);display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap}
-  .accept p{font-family:var(--type);font-size:1rem}
-  .accept p b{color:var(--canary);font-weight:700}
-  .btn{display:inline-block;font-family:var(--print);font-weight:800;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.9rem 1.4rem;text-decoration:none;border:1.5px solid var(--paper);background:var(--paper);color:var(--carbon);transition:transform 120ms var(--ease-out),background-color 150ms var(--ease-out)}
-  .btn:active{transform:scale(0.97)}
-  @media (hover:hover) and (pointer:fine){.btn:hover{background:var(--canary)}}
-
-  .fine{max-width:1060px;margin:0 auto;padding:0 1rem 2.2rem;display:flex;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;font-family:var(--type);font-size:0.72rem;color:#5C564B}
-
-  ::-webkit-scrollbar{width:12px}
-  ::-webkit-scrollbar-track{background:var(--desk)}
-  ::-webkit-scrollbar-thumb{background:var(--rule-strong);border:3px solid var(--desk);border-radius:var(--r-scroll)}
-  ::-webkit-scrollbar-thumb:hover{background:var(--carbon)}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
-<!-- WORLD: The Estimate Packet (see index.html for the direction contract; seed 4cd2457a).
-     This surface: 3D print files, sold through Etsy. -->
-
-<nav class="tabs" aria-label="Site">
-  <div class="tabs-in">
-    <a class="tab" href="index.html">Estimate</a>
-    <a class="tab" href="index.html#work">Work orders</a>
-    <a class="tab" href="gallery.html">Flat file</a>
-    <a class="tab" href="resume.html">Résumé</a>
-    <a class="tab" href="projects.html" aria-current="page">Extras</a>
-    <a class="tab tab-act" href="index.html#accept">Start a project</a>
+<body class="sub">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="page">
+<header class="rail"><div>
+  <p class="name"><a href="index.html">Cody Butryn</a></p>
+  <p class="what">Web designer, marketer and founder in Milwaukee, Wisconsin.</p>
+  <nav class="doors" aria-label="Choose what you’re here for">
+    <a href="index.html"><strong>I need a website</strong><span>Work, results and how a project runs</span></a>
+    <a href="hiring.html"><strong>I’m hiring</strong><span>Experience in sales and marketing</span></a>
+    <a href="projects.html" class=on><strong>Things I build for fun</strong><span>Games, tools and 3D print files</span></a>
+  </nav>
+  <div class="reach">
+    <a class="btn" href="mailto:butrcody@gmail.com?subject=Project%20estimate">Email me</a>
+    <a href="tel:+12628939776">(262) 893-9776</a>
+    <a href="mailto:butrcody@gmail.com?subject=Project%20estimate">butrcody@gmail.com</a>
+    <a href="https://www.linkedin.com/in/codybutryn">LinkedIn</a>
   </div>
-</nav>
+</div></header>
 
-<main class="sheet">
-  <svg class="staple" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M6 9.5 L6 4.5 L20 4.5 L20 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M6.6 20.5 L6.6 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/><path d="M19.4 20.5 L19.4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/></svg>
-  <div class="sheet-pad">
+<main id="main" class="view">
+<h1>3D print files</h1>
+<p class="intro">Digital files for your own 3D printer. Nothing is shipped.</p>
+<article class="toy"><img src="assets/print-plant-buddies.jpg" width="1600" height="950" loading="lazy" alt="A terracotta planter holding four mushroom characters with red, orange, purple and teal caps"><div><h2>Mushroom plant buddies</h2><p>Four little mushroom characters for your houseplants: Button, Stretch, Snooze and the Twins. Each one sits on a stake that pushes into the soil.</p><p class="price">$4.95</p><dl><div><dt>In the set</dt><dd>4 characters with separate caps, plus stakes</dd></div><div><dt>Size</dt><dd>About 1¾ to 3¼ in tall above the soil</dd></div><div><dt>Filament</dt><dd>About 95 g for the full set</dd></div></dl><!-- When the Etsy listing is live, replace this line with: <a class="btn" href="ETSY-LISTING-URL">Buy on Etsy</a> --><p class="soon">Not on sale yet</p></div></article>
+<article class="toy"><img src="assets/print-ruins.jpg" width="1600" height="950" loading="lazy" alt="Five pieces of broken stone ruins: a corner wall, an archway, a standing pillar, a fallen pillar and a rubble pile"><div><h2>Ruins scatter terrain</h2><p>Five pieces of crumbling stonework to drop onto a tabletop battlefield, sized for 28 to 32 mm figures.</p><p class="price">$6.95</p><dl><div><dt>In the set</dt><dd>Corner wall, archway, standing pillar, fallen pillar and rubble pile</dd></div><div><dt>Size</dt><dd>The tallest piece is about 2¼ in</dd></div><div><dt>Filament</dt><dd>About 75 g for the full set</dd></div></dl><!-- When the Etsy listing is live, replace this line with: <a class="btn" href="ETSY-LISTING-URL">Buy on Etsy</a> --><p class="soon">Not on sale yet</p></div></article>
+<article class="toy"><img src="assets/print-dice-tower.jpg" width="1600" height="950" loading="lazy" alt="A mushroom-shaped dice tower with a red spotted roof, a stone archway door and a green walled tray"><div><h2>Mushroom-house dice tower</h2><p>Drop your dice down the chimney and they tumble out of the front door into a walled garden.</p><p class="price">$5.95</p><dl><div><dt>In the set</dt><dd>Tower, roof and garden tray. They stack without glue</dd></div><div><dt>Size</dt><dd>About 7 in tall. The longest piece is 6⅝ in</dd></div><div><dt>Filament</dt><dd>About 280 g</dd></div></dl><!-- When the Etsy listing is live, replace this line with: <a class="btn" href="ETSY-LISTING-URL">Buy on Etsy</a> --><p class="soon">Not on sale yet</p></div></article>
+<article class="toy"><a href="spore-print/" aria-label="Open Spore Print" tabindex="-1"><img src="assets/spore-print-900.jpg" width="900" height="534" loading="lazy" alt="A mushroom planter, a dice tower and a plant buddy made in Spore Print"></a><div><h2>Design your own</h2><p>Want a different mushroom? Shape a plant buddy, planter or dice tower in your browser and download it free for personal use.</p><a class="btn" href="spore-print/" style="margin-top:1rem">Open Spore Print</a></div></article>
+<h2>Before you buy</h2>
+<dl class="terms">
+<div><dt>What you get</dt><dd>A download with STL and 3MF files. You print the pieces yourself, in any color you like.</dd></div>
+<div><dt>Printer size</dt><dd>Every piece fits a bed of 7 × 7 in (180 × 180 mm) or larger.</dd></div>
+<div><dt>Made with AI</dt><dd>I choose what to make and direct the designs. The 3D models are made with AI.</dd></div>
+<div><dt>Pictures</dt><dd>These are computer renderings of the files, not photos of finished prints. The first test prints are still to come.</dd></div>
+</dl>
+<section class="ask" id="accept"><h2>Need a website?</h2><p>Tell me what it needs to produce, whether that’s leads, orders or calls, and I’ll show you how we get there.</p>
+<div class="row"><a class="btn" href="mailto:butrcody@gmail.com?subject=Project%20estimate">Start a project</a><a class="btn line" href="tel:+12628939776">(262) 893-9776</a></div></section>
 
-    <header class="filehead">
-      <h1>3D print files</h1>
-      <p class="fh-note">Digital files for your own 3D printer. Nothing is shipped.</p>
-    </header>
-
-    <article class="proj">
-      <div class="proj-shot"><img src="assets/print-plant-buddies.jpg" width="1600" height="950" alt="A terracotta planter holding four mushroom characters with red, orange, purple and teal caps"></div>
-      <div>
-        <h2>Mushroom plant buddies</h2>
-        <p>Four little mushroom characters for your houseplants: Button, Stretch, Snooze and the Twins. Each one sits on a stake that pushes into the soil.</p>
-        <dl class="price"><dt>Price</dt><dd class="num">$4.95</dd></dl>
-        <dl class="facts">
-          <div><dt>In the set</dt><dd>4 characters with separate caps, plus stakes</dd></div>
-          <div><dt>Size</dt><dd>About 1¾ to 3¼ in tall above the soil</dd></div>
-          <div><dt>Filament</dt><dd>About 95 g for the full set</dd></div>
-        </dl>
-        <!-- When the Etsy listing is live, replace the stamp with:
-             <a class="btn" href="ETSY-LISTING-URL">Buy on Etsy</a> -->
-        <span class="stamp">Not on sale yet</span>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-shot"><img src="assets/print-ruins.jpg" width="1600" height="950" loading="lazy" alt="Five pieces of broken stone ruins: a corner wall, an archway, a standing pillar, a fallen pillar and a rubble pile"></div>
-      <div>
-        <h2>Ruins scatter terrain</h2>
-        <p>Five pieces of crumbling stonework to drop onto a tabletop battlefield, sized for 28 to 32 mm figures.</p>
-        <dl class="price"><dt>Price</dt><dd class="num">$6.95</dd></dl>
-        <dl class="facts">
-          <div><dt>In the set</dt><dd>Corner wall, archway, standing pillar, fallen pillar and rubble pile</dd></div>
-          <div><dt>Size</dt><dd>The tallest piece is about 2¼ in</dd></div>
-          <div><dt>Filament</dt><dd>About 75 g for the full set</dd></div>
-        </dl>
-        <!-- When the Etsy listing is live, replace the stamp with:
-             <a class="btn" href="ETSY-LISTING-URL">Buy on Etsy</a> -->
-        <span class="stamp">Not on sale yet</span>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-shot"><img src="assets/print-dice-tower.jpg" width="1600" height="950" loading="lazy" alt="A mushroom-shaped dice tower with a red spotted roof, a stone archway door and a green walled tray"></div>
-      <div>
-        <h2>Mushroom-house dice tower</h2>
-        <p>Drop your dice down the chimney and they tumble out of the front door into a walled garden.</p>
-        <dl class="price"><dt>Price</dt><dd class="num">$5.95</dd></dl>
-        <dl class="facts">
-          <div><dt>In the set</dt><dd>Tower, roof and garden tray. They stack without glue</dd></div>
-          <div><dt>Size</dt><dd>About 7 in tall. The longest piece is 6⅝ in</dd></div>
-          <div><dt>Filament</dt><dd>About 280 g</dd></div>
-        </dl>
-        <!-- When the Etsy listing is live, replace the stamp with:
-             <a class="btn" href="ETSY-LISTING-URL">Buy on Etsy</a> -->
-        <span class="stamp">Not on sale yet</span>
-      </div>
-    </article>
-
-    <section class="terms" aria-labelledby="terms-h">
-      <h2 id="terms-h">Before you buy</h2>
-      <dl>
-        <div><dt>What you get</dt><dd>A download with STL and 3MF files. You print the pieces yourself, in any color you like.</dd></div>
-        <div><dt>Printer size</dt><dd>Every piece fits a bed of 7 × 7 in (180 × 180 mm) or larger.</dd></div>
-        <div><dt>Made with AI</dt><dd>I choose what to make and direct the designs. The 3D models are made with AI.</dd></div>
-        <div><dt>Pictures</dt><dd>These are computer renderings of the files, not photos of finished prints. The first test prints are still to come.</dd></div>
-      </dl>
-    </section>
-
-    <section class="accept" aria-label="Start a project">
-      <p>Need a website? <b>Let's spec your project.</b></p>
-      <a class="btn" href="index.html#accept">Start a project</a>
-    </section>
-
-  </div>
+<footer class="foot"><span>© 2026 Cody Butryn</span><a href="resume.html">Résumé</a><a href="gallery.html">Concepts and brand work</a><a href="projects.html">Things I build for fun</a></footer>
 </main>
-
-<footer class="fine">
-  <span class="num">FORM CB-105 · © 2026 CODY BUTRYN</span>
-  <span>Milwaukee, WI — built by hand</span>
-</footer>
+</div>
+<div class="bar"><a class="btn line" href="tel:+12628939776">Call</a><a class="btn" href="mailto:butrcody@gmail.com?subject=Project%20estimate">Email me</a></div>
 </body>
 </html>
