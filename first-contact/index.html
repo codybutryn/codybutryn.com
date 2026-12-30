@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Contact: design an alien for your 3D printer</title>
+<meta name="description" content="Shape your own alien in 3D as a plant visitor, planter or flying saucer dish, then save it, share it or download the files for your 3D printer.">
+<link rel="canonical" href="https://codybutryn.com/first-contact/">
+<meta property="og:title" content="First Contact">
+<meta property="og:description" content="Shape your own alien plant visitor, planter or flying saucer dish, then print it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codybutryn.com/first-contact/">
+<meta property="og:image" content="https://codybutryn.com/assets/first-contact-1280.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17332a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Your alien in 3D">
+    <canvas id="view" tabindex="0" role="img" aria-label="3D view of your alien. Drag or use the arrow keys to turn it."></canvas>
+    <p id="wait">Something is landing</p>
+    <header>
+      <h1>First Contact</h1>
+      <p id="about"></p>
+    </header>
+    <div class="label">
+      <label for="name">Name</label>
+      <input id="name" maxlength="32" autocomplete="off" spellcheck="false">
+      <p id="from"></p>
+    </div>
+    <div class="turn"><button id="apart" aria-pressed="false">Take it apart</button><button id="undo">Undo</button></div>
+    <p id="note" role="status"></p>
+  </section>
+  <aside>
+    <div class="kinds" role="group" aria-label="What to make"><button data-kind="buddy">Plant visitor</button><button data-kind="planter">Planter</button><button data-kind="dish">Saucer dish</button></div>
+    <p class="row"><button id="wild" class="solid">Surprise me</button><button id="daily">Today’s visitor</button></p>
+    <p class="hint">Today: <span id="find"></span></p>
+    <h2>Body</h2><div id="shape" class="tiles"></div><div id="sizes"></div>
+    <h2>Eyes</h2><div id="gaze" class="tiles"></div><div id="eyeSliders"></div>
+    <h2>Mouth</h2><div id="mouth" class="tiles"></div>
+    <h2>On top</h2><div id="top" class="tiles"></div><div id="topSliders"></div>
+    <h2>Arms</h2><div id="arms" class="tiles"></div><div id="armSliders"></div>
+    <div id="feetBox"><h2>Feet</h2><div id="feet" class="tiles"></div></div>
+    <h2>Markings</h2><div id="skin" class="tiles"></div><div id="skinSliders"></div><button id="shuffle">Move them around</button>
+    <h2>Color</h2><div id="parts"></div><div id="swatches"></div>
+    <h2>Keep it</h2>
+    <p class="row"><button id="save" class="solid">Put it on my shelf</button><button id="share">Share a link</button></p>
+    <ul id="shelf"></ul>
+    <h2>Print it</h2>
+    <div id="facts"></div>
+    <button id="units" class="bare"></button>
+    <div id="files"><p class="row"><button id="stl" class="solid">Download STL</button><button id="mf">Download 3MF</button></p>
+    <p class="hint">Free to print for yourself and as gifts. Shaped to print without supports. STL works in every slicer; 3MF keeps the colors for multicolor printers. The shapes are checked for gaps, but I haven’t test printed them yet, so start with the smallest piece.</p></div>
+    <footer><a href="../shop.html">Ready-made print files</a><a href="../projects.html">More things I’ve built</a></footer>
+  </aside>
+</main>
+<noscript><p style="padding:2rem">First Contact needs JavaScript to run.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
