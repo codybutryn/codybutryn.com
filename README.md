@@ -12,7 +12,7 @@ Open any `.html` file in a browser and it runs.
 | `hiring.html` | "I'm hiring": experience, skills and education for employers |
 | `resume.html` | The full résumé. Prints to a clean two-page PDF |
 | `gallery.html` | Concepts, brand boards, ad creative and video |
-| `projects.html` | Personal projects, linking to the shop and the eight apps below |
+| `projects.html` | Personal projects, linking to the shop and the nine apps below |
 | `shop.html` | 3D print files, sold through Etsy. Each set says "Not on sale yet" until its listing is live; the comment beside it holds the button to swap in |
 | `site.css` | The styles for those six pages |
 | `lastferry/` | Last Ferry, a co-op survival game |
@@ -22,6 +22,7 @@ Open any `.html` file in a browser and it runs.
 | `ember-oat/` | Ember & Oat, a 3D coffee shop to leave on in the background |
 | `supper-club/` | Supper Club, five party games shown on a TV and played from phones |
 | `spore-print/` | Spore Print, a mushroom designer that makes 3D print files |
+| `first-contact/` | First Contact, an alien designer that makes 3D print files |
 | `rewild/` | ReWild, a native-plant yard planner. Copied from [codybutryn/rewild](https://github.com/codybutryn/rewild) |
 
 ## The design
@@ -60,7 +61,7 @@ image, title, line of text and `data-cat` (`web`, `branding`, `ads` or `video`).
 
 ## Things that change daily
 
-Supper Club, Crisper, Deal Me In, Spore Print and Last Ferry each have one new thing a day,
+Supper Club, Crisper, Deal Me In, Spore Print, First Contact and Last Ferry each have one new thing a day,
 worked out from the date, so there is nothing to update. Saved recipes, streaks, stamps and
 records live in the visitor's own browser (`localStorage`) and are never sent anywhere.
 
@@ -86,6 +87,13 @@ Designs become solids in `js/shape.js` using manifold-3d, and `js/files.js` writ
 both run in the browser. three.js and manifold-3d load from jsDelivr. Sizes and limits are
 `RANGES` in `js/shape.js`, set so every piece fits a 180 × 180 mm bed. To stop offering free
 files, set `FREE_FILES` to `false` at the top of `js/main.js`; designing and sharing still work.
+
+## First Contact (`first-contact/`)
+
+Built the same way as Spore Print, with its own `js/shape.js`. Bodies are lists of heights and
+widths in `BODIES`, options are in `LISTS`, and sizes are in `RANGES` and `COMMON`. Shapes are
+held to about 45 degrees of overhang so they print without supports; keep to that when adding one.
+Add new options to the end of a list, because share links store each option by its number.
 
 ## Wild Card and ReWild (`wild-card/`, `rewild/`)
 
