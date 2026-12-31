@@ -23,6 +23,7 @@ Open any `.html` file in a browser and it runs.
 | `supper-club/` | Supper Club, five party games shown on a TV and played from phones |
 | `spore-print/` | Spore Print, a mushroom designer that makes 3D print files |
 | `first-contact/` | First Contact, an alien designer that makes 3D print files |
+| `sports-3d/` | 3D viewer for the sports designs on the shop page |
 | `rewild/` | ReWild, a native-plant yard planner. Copied from [codybutryn/rewild](https://github.com/codybutryn/rewild) |
 
 ## The design
@@ -87,6 +88,12 @@ Designs become solids in `js/shape.js` using manifold-3d, and `js/files.js` writ
 both run in the browser. three.js and manifold-3d load from jsDelivr. Sizes and limits are
 `RANGES` in `js/shape.js`, set so every piece fits a 180 × 180 mm bed. To stop offering free
 files, set `FREE_FILES` to `false` at the top of `js/main.js`; designing and sharing still work.
+
+## Sports designs in 3D (`sports-3d/`)
+
+Opens one design at a time, such as `/sports-3d/#tee-rex`. Names, descriptions and pictures are read from the
+sports section of `shop.html`. To add a design, give its card a link to `sports-3d/#name` and add
+`models/name.json`, a simplified preview. Never put the print files there: visitors can save anything the page loads.
 
 ## First Contact (`first-contact/`)
 
