@@ -151,6 +151,7 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:16p
 .kit img{width:100%;border-radius:10px}
 .kit h4{font-size:19px;line-height:1.2;letter-spacing:-.015em;font-weight:650;margin:14px 0 6px}
 .kit .spec{font-size:15px;line-height:1.45;color:var(--soft);margin-top:8px}
+.kit .turn{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
 .terms div{display:grid;grid-template-columns:150px 1fr;gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}
 .terms dt{font-weight:600}
 .terms dd{color:var(--soft);max-width:60ch}
