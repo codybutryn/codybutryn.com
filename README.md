@@ -13,7 +13,7 @@ Open any `.html` file in a browser and it runs.
 | `resume.html` | The full résumé. Prints to a clean two-page PDF |
 | `gallery.html` | Concepts, brand boards, ad creative and video |
 | `projects.html` | Personal projects, linking to the shop and the nine apps below |
-| `shop.html` | 3D print files, sold through Etsy. Each set says "Not on sale yet" until its listing is live; the comment beside it holds the button to swap in |
+| `shop.html` | 3D print files, sold through Etsy. Each set says "Not on sale yet" until its listing is live; the comment beside it holds the button to swap in. The Sports section has one "not on sale" line for all its designs |
 | `site.css` | The styles for those six pages |
 | `lastferry/` | Last Ferry, a co-op survival game |
 | `recipes/` | Crisper, a vegetarian and vegan recipe finder |
