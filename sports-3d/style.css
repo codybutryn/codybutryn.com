@@ -1,0 +1,30 @@
+/* The 3D viewer for the sports designs. Colors and type come from ../site.css. */
+.look{display:grid;grid-template-columns:minmax(0,1fr) 25rem;height:100vh;height:100dvh}
+.stage{position:relative;overflow:hidden;background:var(--fill)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage canvas:focus-visible{outline-offset:-4px}
+#wait{position:absolute;inset:auto 24px 48%;text-align:center;font-weight:600;color:var(--soft);pointer-events:none}
+#wait:empty{display:none}
+.back,.tools button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none}
+.back:hover,.tools button:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.back{position:absolute;left:20px;top:20px}
+.tools{position:absolute;left:20px;bottom:20px;display:flex;gap:8px}
+.look aside{overflow-y:auto;padding:28px 24px 32px;border-left:1px solid var(--line)}
+.look h1{font-size:36px}
+#about{margin-top:14px}
+#spec,.tip{font-size:15px;line-height:1.45;color:var(--soft);margin-top:12px}
+.look h2{font-size:21px;margin:32px 0 4px}
+#list h3{font-size:16px;letter-spacing:0;color:var(--soft);margin:20px 0 8px}
+#list div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#list a{display:block;font-size:15px;line-height:1.3;font-weight:600;text-decoration:none;border-radius:10px;padding-bottom:4px}
+#list a:hover span{text-decoration:underline}
+#list img{width:100%;border-radius:10px;margin-bottom:6px}
+#list [aria-current] img{outline:3px solid var(--key);outline-offset:2px}
+@media(max-width:900px){
+  .look{display:block;height:auto}
+  .stage{height:62vh;height:62svh;min-height:300px}
+  .look aside{border:0;padding:22px 20px 32px}
+  .look h1{font-size:32px}
+  .back{left:12px;top:12px}.tools{left:12px;bottom:12px}
+}
