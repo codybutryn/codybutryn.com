@@ -53,6 +53,12 @@ documents this as a known maintenance constraint.
 To add a piece to the gallery, copy a `.gcard` block in `gallery.html` and set its
 image `src`, title, tag, and `data-cat` (`web` | `branding` | `ads` | `video`).
 
+**Put the image in `assets/` — do not hotlink it.** An image loaded from someone
+else's CDN is not backed up by this repository and disappears when that link
+rots. Save it locally, size it to about 1200px wide and export JPEG at quality
+~82; the gallery never displays larger than that, and the lightbox caps at
+1000px.
+
 ### The hosted apps
 
 `wild-card/` and `rewild/` are **copies**, not links — the files are served from
