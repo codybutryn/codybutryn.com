@@ -141,12 +141,13 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:16p
 .toy dd{color:var(--soft)}
 .price{font-size:32px;line-height:1;letter-spacing:-.03em;font-weight:650;color:var(--key);margin-top:16px}
 .soon{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--fill);font-weight:600}
-/* sports files: many small designs, so they sit in a grid instead of full rows */
+/* sports and Smiski files: many small designs, so they sit in a grid instead of full rows */
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .jump a{display:inline-flex;min-height:44px;align-items:center;padding:0 18px;border-radius:99px;background:var(--fill);font-weight:600;text-decoration:none}
 .jump a:hover{box-shadow:inset 0 0 0 1.5px currentColor}
-#sports>p:not(.soon){color:var(--soft);max-width:60ch;margin-bottom:18px}
-#sports h3{font-size:23px;margin:44px 0 20px}
+#sports>p:not(.soon),#smiski>p:not(.soon){color:var(--soft);max-width:60ch;margin-bottom:18px}
+#sports h3,#smiski h3{font-size:23px;margin:44px 0 20px}
+#smiski .fan{font-size:15px;margin-top:32px}
 .kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:32px 24px}
 .kit img{width:100%;border-radius:10px}
 .kit h4{font-size:19px;line-height:1.2;letter-spacing:-.015em;font-weight:650;margin:14px 0 6px}

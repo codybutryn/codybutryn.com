@@ -13,7 +13,7 @@ Open any `.html` file in a browser and it runs.
 | `resume.html` | The full résumé. Prints to a clean two-page PDF |
 | `gallery.html` | Concepts, brand boards, ad creative and video |
 | `projects.html` | Personal projects, linking to the shop and the nine apps below |
-| `shop.html` | 3D print files, sold through Etsy. Each set says "Not on sale yet" until its listing is live; the comment beside it holds the button to swap in. The Sports section has one "not on sale" line for all its designs |
+| `shop.html` | 3D print files, sold through Etsy. Each set says "Not on sale yet" until its listing is live; the comment beside it holds the button to swap in. The Sports and Smiski sections each have one "not on sale" line for all their designs |
 | `site.css` | The styles for those six pages |
 | `lastferry/` | Last Ferry, a co-op survival game |
 | `recipes/` | Crisper, a vegetarian and vegan recipe finder |
@@ -24,6 +24,7 @@ Open any `.html` file in a browser and it runs.
 | `spore-print/` | Spore Print, a mushroom designer that makes 3D print files |
 | `first-contact/` | First Contact, an alien designer that makes 3D print files |
 | `sports-3d/` | 3D viewer for the sports designs on the shop page |
+| `smiski-3d/` | The same viewer for the Smiski houses on the shop page |
 | `rewild/` | ReWild, a native-plant yard planner. Copied from [codybutryn/rewild](https://github.com/codybutryn/rewild) |
 
 ## The design
@@ -94,6 +95,12 @@ files, set `FREE_FILES` to `false` at the top of `js/main.js`; designing and sha
 Opens one design at a time, such as `/sports-3d/#tee-rex`. Names, descriptions and pictures are read from the
 sports section of `shop.html`. To add a design, give its card a link to `sports-3d/#name` and add
 `models/name.json`, a simplified preview. Never put the print files there: visitors can save anything the page loads.
+
+## Smiski houses in 3D (`smiski-3d/`)
+
+Opens one house at a time, such as `/smiski-3d/#shag-pad`. It has its own `index.html` and `models/`, and uses the script
+and styles in `sports-3d/`, so a change there changes both. The `data-` values on `<body>` say which section of `shop.html` to read.
+Add a house the same way as a sports design, in the `#smiski` section.
 
 ## First Contact (`first-contact/`)
 

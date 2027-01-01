@@ -1,13 +1,15 @@
-// Shows one sports design at a time: /sports-3d/#tee-rex
-// Names, descriptions and pictures are read from the sports section of the shop
-// page, so there is one place to edit them. Each models/<name>.json is a
+// Shows one design at a time: /sports-3d/#tee-rex or /smiski-3d/#shag-pad
+// Both pages use this file. Each page's <body> names its section of the shop
+// page, its first design and its title. Names, descriptions and pictures are
+// read from that section, so there is one place to edit them. Each models/<name>.json is a
 // simplified, assembled preview for looking at. It is not the print file.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $ = id => document.getElementById(id);
-const FIRST = 'tee-hedgehog', AZ = -0.6;
+const { section: SECTION, first: FIRST, title: TITLE } = document.body.dataset;
+const AZ = Number(document.body.dataset.turn ?? -0.6);  // the side a design opens on
 const FACING = { 'tee-hedgehog': 0.3 };              // the few that look better from another side
 
 /* ---------- the scene ---------- */
@@ -126,9 +128,9 @@ const cards = new Map();
 const shop = fetch('../shop.html').then(r => { if (!r.ok) throw 0; return r.text(); }).then(html => {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   let row;
-  for (const n of doc.querySelectorAll('#sports h3, #sports .kit article')) {
+  for (const n of doc.querySelectorAll(`#${SECTION} h3, #${SECTION} .kit article`)) {
     if (n.matches('h3')) { const h = document.createElement('h3'); h.textContent = n.textContent; row = document.createElement('div'); $('list').append(h, row); continue; }
-    const id = n.querySelector('a[href*="sports-3d/#"]')?.getAttribute('href').split('#')[1], pic = n.querySelector('img');
+    const id = n.querySelector('a[href*="-3d/#"]')?.getAttribute('href').split('#')[1], pic = n.querySelector('img');
     if (!id) continue;
     const card = { name: n.querySelector('h4').textContent, about: n.querySelector('p').textContent, spec: n.querySelector('.spec').textContent };
     cards.set(id, card);
@@ -146,9 +148,9 @@ async function show() {
   await shop;
   if (me !== turnNo) return;
   const c = cards.get(id);
-  $('name').textContent = c?.name ?? 'Sports designs in 3D';
+  $('name').textContent = c?.name ?? TITLE;
   $('about').textContent = c?.about ?? ''; $('spec').textContent = c?.spec ?? '';
-  document.title = c ? `${c.name} in 3D by Cody Butryn` : 'Sports designs in 3D by Cody Butryn';
+  document.title = c ? `${c.name} in 3D by Cody Butryn` : `${TITLE} by Cody Butryn`;
   canvas.setAttribute('aria-label', `3D view${c ? ' of ' + c.name : ''}. Drag or use the arrow keys to turn it, plus and minus to zoom.`);
   for (const a of $('list').querySelectorAll('a')) if (a.hash === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   const parts = await model;
