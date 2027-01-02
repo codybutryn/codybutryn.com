@@ -336,7 +336,7 @@ async function napkinSketch(h, { short }) {
 }
 
 // ---------- Meat Raffle ----------
-const PRIZES = [['a ring bologna', 1000], ['a five-pound tube of ground chuck', 1000], ['a bag of frozen shrimp', 1000], ['the good bacon', 1000], ['a spiral-cut ham', 2000], ['the whole prime rib', 2000], ['a chest freezer, meat included', 2000]];
+const PRIZES = [['a ring bologna', 1000], ['a five-pound tube of ground chuck', 1000], ['a bag of frozen shrimp', 1000], ['the good bacon', 1000], ['a dozen brats', 1000], ['a summer sausage as long as your arm', 1000], ['two pounds of cheese curds', 1000], ['a spiral-cut ham', 2000], ['the whole prime rib', 2000], ['a quarter of a cow', 2000], ['a turkey too big for the oven', 2000], ['a chest freezer, meat included', 2000]];
 async function meatRaffle(h, { short }) {
   const total = short ? 6 : 10, deck = h.deal('trivia', TRIVIA, total, q => q[0]), tickets = new Map(), streak = new Map();
   const held = p => tickets.get(p.id) || 0;
