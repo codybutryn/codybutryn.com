@@ -25,7 +25,9 @@ async function phone(code, name) {
 // ---------- today's fish story, for one ----------
 const DAY = 864e5, today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / DAY);
 function daily() {
-  const box = $('#daily'), fact = FACTS[(today * 37) % FACTS.length], s = { day: 0, streak: 0, best: 0, right: 0, played: 0, ...get('sc-daily', {}) };
+  const box = $('#daily'), s = { day: 0, streak: 0, best: 0, right: 0, played: 0, ...get('sc-daily', {}) };
+  // adding facts changes the order, so anyone who has played today keeps the question they answered
+  const fact = (s.day === today && FACTS.find(f => s.q ? f[1] === s.q : [f[2], ...f[4]].includes(s.pick))) || FACTS[(today * 37) % FACTS.length];
   // same order for everybody, all day
   let seed = today * 7919;
   const opts = [fact[2], ...fact[4]].map(t => [((seed = (seed * 1103515245 + 12345) % 2147483648) >> 8) % 1000, t]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
@@ -37,7 +39,7 @@ function daily() {
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-o]');
     if (!b || s.day === today) return;
-    s.pick = opts[+b.dataset.o];
+    s.pick = opts[+b.dataset.o]; s.q = fact[1];
     s.streak = s.day === today - 1 ? s.streak + 1 : 1;
     s.day = today; s.played++; s.best = Math.max(s.best, s.streak);
     if (s.pick === fact[2]) s.right++;
