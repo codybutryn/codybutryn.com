@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare builds two Workers from this repo, `codybutryn-com` and `cody`, and uses each one's own name when it builds.
+  "name": "codybutryn-com",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  }
+}
