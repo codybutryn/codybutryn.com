@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sports designs in 3D by Cody Butryn</title>
+<meta name="description" content="Turn and zoom 31 golf, hockey and lacrosse designs for 3D printing, right in your browser.">
+<link rel="canonical" href="https://codybutryn.com/sports-3d/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codybutryn.com/sports-3d/">
+<meta property="og:title" content="Sports designs in 3D by Cody Butryn">
+<meta property="og:description" content="Turn and zoom 31 golf, hockey and lacrosse designs for 3D printing, right in your browser.">
+<meta property="og:image" content="https://codybutryn.com/assets/print-tee-rex.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c4a5b">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230c4a5b"/><text x="16" y="21.5" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">CB</text></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-section="sports" data-first="tee-hedgehog" data-title="Sports designs in 3D">
+<main class="look">
+  <section class="stage" aria-label="The design in 3D">
+    <canvas id="view" tabindex="0" role="img" aria-label="3D view. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas>
+    <p id="wait" role="status">Loading the design</p>
+    <a class="back" href="../shop.html#sports">Back to the shop</a>
+    <div class="tools"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="reset">Reset view</button></div>
+  </section>
+  <aside>
+    <h1 id="name">Sports designs in 3D</h1>
+    <p id="about"></p>
+    <p id="spec"></p>
+    <p class="tip">Drag to turn it. Scroll or pinch to zoom. This is a simplified preview, so the print file has finer detail. Balls, tees and other gear aren’t included.</p>
+    <h2>See another design</h2>
+    <nav id="list" aria-label="Sports designs"></nav>
+  </aside>
+</main>
+<noscript><p style="padding:2rem">The 3D view needs JavaScript. <a href="../shop.html#sports">See the pictures in the shop</a>.</p></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
