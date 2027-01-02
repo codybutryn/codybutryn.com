@@ -1,0 +1,33 @@
+/* Adds the form to the 3D viewer. The view itself is styled in ../sports-3d/style.css. */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.pick button,.ideas button{min-height:44px;border:0;border-radius:10px;background:var(--fill);color:var(--ink);font-weight:600;padding:0 14px}
+.pick button:hover,.ideas button:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.pick [aria-pressed=true]{background:var(--lake);color:#fff}
+.field{margin-top:22px}
+.field label{display:block;font-weight:600}
+.field input{width:100%;min-height:50px;margin-top:6px;padding:0 14px;border:1.5px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;text-transform:uppercase}
+.field input::placeholder{color:var(--soft);opacity:1}
+.field [aria-invalid=true]{border-color:var(--bad);border-width:2px}
+.bad{margin-top:6px;font-size:15px;line-height:1.4;font-weight:600;color:var(--bad)}
+.bad:empty{display:none}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ideas button{font-size:15px;padding:0 12px}
+fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}
+legend{padding:0;font-weight:600}
+legend span{font-weight:400;color:var(--soft)}
+.dots{display:grid;grid-template-columns:repeat(auto-fill,44px);gap:4px;margin:4px 0 0 -4px}
+.dots label{position:relative;display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.dots input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.dots i{width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px light-dark(#0004,#fff5)}
+.dots :checked+i{outline:3px solid var(--key);outline-offset:2px}
+.dots :focus-visible+i{outline:3px solid var(--ink);outline-offset:4px}
+#share{width:100%;margin-top:28px}
+#note{margin-top:10px;font-weight:600;overflow-wrap:anywhere}
+#note:empty{display:none}
+aside .soon{margin-top:20px}
+:root{--bad:light-dark(#a3260f,#ff9c85)}
+/* On a phone the view stays put, so the words change in sight of the keyboard. */
+@media(max-width:900px){
+  .stage{height:42vh;height:42svh;min-height:240px;position:sticky;top:0;z-index:1}
+}
+@media(max-width:900px) and (max-height:520px){.stage{position:relative;height:80svh}}

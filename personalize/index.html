@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Personalize a golf gift by Cody Butryn</title>
+<meta name="description" content="Type a name or a few words and see them in 3D on a golf bag tag or a hole-in-one display.">
+<link rel="canonical" href="https://codybutryn.com/personalize/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codybutryn.com/personalize/">
+<meta property="og:title" content="Personalize a golf gift by Cody Butryn">
+<meta property="og:description" content="Type a name or a few words and see them in 3D on a golf bag tag or a hole-in-one display.">
+<meta property="og:image" content="https://codybutryn.com/assets/print-caddie-tag.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c4a5b">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230c4a5b"/><text x="16" y="21.5" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">CB</text></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../sports-3d/style.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-still data-turn="-0.22">
+<main class="look">
+  <section class="stage" aria-label="Your design in 3D">
+    <canvas id="view" tabindex="0" role="img" aria-label="3D view. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas>
+    <p id="wait" role="status">Loading the design</p>
+    <a class="back" href="../shop.html#sports">Back to the shop</a>
+    <div class="tools"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="reset">Reset view</button></div>
+  </section>
+  <aside>
+    <h1>Make it yours</h1>
+    <div class="pick" role="group" aria-label="Which gift"><button data-design="caddie-tag">Caddie Tag</button><button data-design="ace-green">Ace Green</button></div>
+    <p id="about"></p>
+    <form id="words" autocomplete="off"></form>
+    <div id="colors"></div>
+    <button id="share" class="btn">Copy a link to this one</button>
+    <p id="note" role="status"></p>
+    <p class="soon">Not on sale yet</p>
+    <p class="tip">This is a preview to try your words on. Nothing is ordered, and your words stay in your browser and in any link you copy. The design hasn’t been test printed yet, so letter sizes may change.</p>
+    <p class="tip"><a href="../shop.html#sports">See the other sports designs</a></p>
+  </aside>
+</main>
+<noscript><p style="padding:2rem">This page needs JavaScript. <a href="../shop.html#sports">See the pictures in the shop</a>.</p></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

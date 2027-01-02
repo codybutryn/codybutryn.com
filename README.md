@@ -24,6 +24,7 @@ Open any `.html` file in a browser and it runs.
 | `spore-print/` | Spore Print, a mushroom designer that makes 3D print files |
 | `first-contact/` | First Contact, an alien designer that makes 3D print files |
 | `sports-3d/` | 3D viewer for the sports designs on the shop page |
+| `personalize/` | Try your own words on the Caddie Tag or Ace Green in 3D. Preview only |
 | `smiski-3d/` | The same viewer for the Smiski houses on the shop page |
 | `rewild/` | ReWild, a native-plant yard planner. Copied from [codybutryn/rewild](https://github.com/codybutryn/rewild) |
 
@@ -95,6 +96,13 @@ files, set `FREE_FILES` to `false` at the top of `js/main.js`; designing and sha
 Opens one design at a time, such as `/sports-3d/#tee-rex`. Names, descriptions and pictures are read from the
 sports section of `shop.html`. To add a design, give its card a link to `sports-3d/#name` and add
 `models/name.json`, a simplified preview. Never put the print files there: visitors can save anything the page loads.
+
+## Personalize a golf gift (`personalize/`)
+
+Visitors type words and see them on the Caddie Tag or Ace Green. It uses the 3D view in `sports-3d/stage.js`, so a change
+there changes all three 3D pages. Letter positions, sizes and limits are in `DESIGNS` in `main.js`, in millimeters, and match
+the print designs. Letters are Poppins Bold (`poppins-bold.json`, capitals and signs only; license in `OFL.txt`), the same
+font the print designs use. It makes no print files. `models/` holds simplified previews with the sample words removed.
 
 ## Smiski houses in 3D (`smiski-3d/`)
 
