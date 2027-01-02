@@ -7,7 +7,7 @@ import { gl, canvas, AZ, build, show as display, clear } from './stage.js';
 
 const $ = id => document.getElementById(id);
 const { section: SECTION, first: FIRST, title: TITLE } = document.body.dataset;
-const FACING = { 'tee-hedgehog': 0.3 };              // the few that look better from another side
+const FACING = { 'tee-hedgehog': 0.3, 'first-home-run': -0.3, 'two-hundred-club': -0.25, 'gherkin-the-great': -0.3 };  // the few that look better from another side
 
 /* ---------- which design ---------- */
 const cards = new Map();
