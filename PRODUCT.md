@@ -41,7 +41,7 @@ Visitors arrive from referrals, LinkedIn, or local search. Trade-business owners
 Confirmed (user: "mostly true — will flag corrections after seeing rebuilt copy"):
 
 - Miltown Eats (founder, 2022–present): 0 → 400+ weekly orders in year one; team of 15; loyalty program with YoY retention lift; multi-vendor local marketplace.
-- TriTech eMarket Ventures (2020–2023): $500K+ sales in 2021; 138 qualified leads; organically featured YouTube videos on target searches.
+- TriTech eMarket Ventures (2020–2023): $500K+ sales in 2021 and 138 qualified leads, mostly from sales and content work, not the website (say so wherever they appear); organically featured YouTube videos on target searches.
 - SydeTasker (2017–2020): Sydework→SydeTasker rebrand; dual-sided loyalty program; +50% job posters in 6 weeks.
 - Freelance (2012–present): butrynbuilders.com, cz-plumbing.com, ipphone-warehouse.com (WordPress/WooCommerce).
 - All five client sites are live and linkable: miltowneats.com, sydetasker.com, butrynbuilders.com, cz-plumbing.com, ipphone-warehouse.com.
