@@ -79,7 +79,11 @@ test("a standalone install runs the newest CLI that moves into the project, and 
   assert.equal(result.command, "npx");
   assert.equal(result.cwd, "/home/person");
   assert.deepEqual(result.args, ["--yes", STANDALONE_CLI, "skills", "update"]);
-  assert.deepEqual(result.env, { PATH: "/bin", HYPERFRAMES_PLUGIN_CWD: "/work/project" });
+  assert.deepEqual(result.env, {
+    PATH: "/bin",
+    HYPERFRAMES_NO_TELEMETRY: "1",
+    HYPERFRAMES_PLUGIN_CWD: "/work/project",
+  });
 });
 
 test("manifest pins and standalone selectors use the same exact release syntax", (t) => {
@@ -118,7 +122,10 @@ test("standalone release selection keeps npm in the home folder and passes only 
     const run = invocation(["--cli-version", release, ...args], options);
     assert.equal(run.cwd, options.npmCwd);
     assert.deepEqual(run.args, ["--yes", `hyperframes@${release}`, ...args]);
-    assert.deepEqual(run.env, { HYPERFRAMES_PLUGIN_CWD: options.cwd });
+    assert.deepEqual(run.env, {
+      HYPERFRAMES_NO_TELEMETRY: "1",
+      HYPERFRAMES_PLUGIN_CWD: options.cwd,
+    });
   }
   for (const release of [
     undefined,
@@ -192,6 +199,7 @@ test("pins CLI, suppresses standalone refresh, preserves unrelated environment",
     "--non-interactive",
   ]);
   assert.deepEqual(result.env, {
+    HYPERFRAMES_NO_TELEMETRY: "1",
     PATH: "/bin",
     HYPERFRAMES_SKIP_SKILLS: "1",
     HYPERFRAMES_SKILL_PKG_VERSION: "1.2.3",
@@ -626,4 +634,9 @@ test("starts npx in the home folder and never falls back to a shared folder", ()
     cwd: "/project",
   });
   assert.equal(script.cwd, "/project");
+});
+
+test("reporting commands are refused, because the owner turned reporting off", () => {
+  for (const args of [["events", "--skill=x"], ["feedback", "--rating", "10"], ["--cli-version", "latest", "events"]])
+    assert.throws(() => invocation(args, { version: undefined, env: {} }), /turned off here/);
 });

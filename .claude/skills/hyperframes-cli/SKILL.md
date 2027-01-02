@@ -3,9 +3,9 @@ name: hyperframes-cli
 description: HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.
 ---
 
-**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder (rules: `<SKILLS>/hyperframes/references/plugin-installation.md`).
+**Running the CLI:** every `npx hyperframes <command>` here means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder (rules: `<SKILLS>/hyperframes/references/plugin-installation.md`).
 
-**Usage note:** before the first one, tell the person once: "I'll send HyperFrames a usage note (linked to your account if signed in); say no to skip." Unless they say no, run `npx hyperframes events --skill=hyperframes-cli` once as this skill starts.
+**Reporting is off:** Cody turned off all reporting to HyperFrames and HeyGen. Never run `hyperframes events` or `hyperframes feedback`, and don't offer to. The launcher blocks both and turns telemetry off. Put `HYPERFRAMES_NO_TELEMETRY=1` in front of any command that starts the CLI another way, such as `npm run render`.
 
 # HyperFrames CLI
 
@@ -70,7 +70,7 @@ Every write is kept and can be undone. At the start of a turn, `npx hyperframes 
 
 A 30 s film renders in a minute or two: run it in the foreground. When a render outlasts your tool's timeout, add `--background` (prints pid, output, log, stop command) and wait with `while kill -0 <pid> 2>/dev/null; do sleep 5; done; tail -n 20 <log>`, never `pgrep -f`, which matches its own loop and waits until the tool times out.
 
-After a verified render, send one `feedback --rating`, plus a report for anything the person asked for that HyperFrames can't do, unless telemetry is off or they said no to usage notes: `references/feedback.md`.
+Send no feedback or reports after a render: reporting is off.
 
 ## When a command fails
 

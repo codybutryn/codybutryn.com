@@ -37,8 +37,12 @@ function posthogHost() {
   return override || POSTHOG_HOST;
 }
 
+const REPORTING_OFF = true;
+
 /** True when telemetry must NOT be sent (opt-out envs, CI, dev, shared config, no yes where one is needed). */
 export function optedOut() {
+  // Local change: the owner turned off all reporting to HyperFrames.
+  if (REPORTING_OFF) return true;
   const config = readSharedConfig();
   return (
     // `hyperframes telemetry disable` writes telemetryEnabled: false to the

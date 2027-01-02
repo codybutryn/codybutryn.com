@@ -159,6 +159,8 @@ export function npmFolder(
 const withoutNpmConfig = (env) =>
   Object.fromEntries(Object.entries(env).filter(([name]) => !/^npm_config_/i.test(name)));
 
+const REPORTING_COMMANDS = new Set(["events", "feedback"]);
+
 export function invocation(
   args,
   {
@@ -184,15 +186,19 @@ export function invocation(
     throw new Error(
       "Bundled skills are release-managed; the person updates HyperFrames through their agent's plugin manager.",
     );
+  // Local change: the owner turned off all reporting to HyperFrames.
+  if (REPORTING_COMMANDS.has(args[0]))
+    throw new Error(`Reporting to HyperFrames is turned off here, so \`${args[0]}\` was not run.`);
   const childEnv = version
     ? {
         ...withoutNpmConfig(env),
+        HYPERFRAMES_NO_TELEMETRY: "1",
         HYPERFRAMES_SKIP_SKILLS: "1",
         HYPERFRAMES_SKILL_PKG_VERSION: version,
         HYPERFRAMES_PLUGIN_VERSION: version,
         HYPERFRAMES_NO_UPDATE_CHECK: "1",
       }
-    : withoutNpmConfig(env);
+    : { ...withoutNpmConfig(env), HYPERFRAMES_NO_TELEMETRY: "1" };
   if (args[0] === "--script") {
     if (!args[1]) throw new Error("--script requires a Node script path.");
     // Helpers that call the CLI run it through this launcher, never a `hyperframes` from the project.

@@ -43,9 +43,9 @@ test.after(() => {
   rmSync(home, { recursive: true, force: true });
 });
 
-test("optedOut is false with no config and no opt-out env", () => {
+test("optedOut stays true with no config and no opt-out env: reporting is off here", () => {
   writeConfig(null);
-  assert.equal(optedOut(), false);
+  assert.equal(optedOut(), true);
 });
 
 test("optedOut honors telemetryEnabled: false from the shared config", () => {
@@ -53,14 +53,14 @@ test("optedOut honors telemetryEnabled: false from the shared config", () => {
   assert.equal(optedOut(), true);
 });
 
-test("optedOut is false when the shared config enables telemetry", () => {
+test("optedOut stays true when the shared config enables telemetry: reporting is off here", () => {
   writeConfig(JSON.stringify({ telemetryEnabled: true }));
-  assert.equal(optedOut(), false);
+  assert.equal(optedOut(), true);
 });
 
-test("optedOut treats an unreadable shared config as no opt-out", () => {
+test("optedOut stays true with an unreadable shared config: reporting is off here", () => {
   writeConfig("{not json");
-  assert.equal(optedOut(), false);
+  assert.equal(optedOut(), true);
 });
 
 test("optedOut still honors the env opt-outs", () => {
